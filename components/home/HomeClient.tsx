@@ -262,6 +262,28 @@ function PressBlock({ p, i, accent }: { p: { outlet: string; title: string; url:
   );
 }
 
+// ─── Race to Raise: the daily startup game ──────────────────────────────────
+function RaceToRaiseBlock() {
+  return (
+    <div className="pq-panel">
+      <div className="pq-panel-inner">
+        <div style={{ fontFamily: "var(--font-pixel)", fontSize: 8, color: "#4a6888", marginBottom: 12 }}>★ NEW EVERY DAY</div>
+        <div style={{ fontFamily: "var(--font-pixel)", fontSize: 14, color: "#c8d8f0", marginBottom: 12, lineHeight: 1.5 }}>RACE TO RAISE</div>
+        <div style={{ fontFamily: "var(--font-mono)", fontSize: 19, lineHeight: 1.6, color: "#8aa0c0" }}>
+          A daily league table of India&apos;s youngest startups, ranked by their chance of raising the next round.
+          Built from public evidence: the Startup India register, company filings, websites and the news.
+          Make five calls per league and see if you called it before the press did.
+        </div>
+        <div style={{ marginTop: 20 }}>
+          <a href="/race-to-raise" className="pq-btn pq-btn-primary" style={{ fontSize: 12 }}>
+            SEE TODAY&apos;S TABLE ▶
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ─── How to play section ──────────────────────────────────────────────────────
 function HowToPlay() {
   const { ref, visible } = useScrollReveal<HTMLDivElement>({ threshold: 0.1 });
@@ -705,6 +727,12 @@ export function HomeClient() {
       <ScrollSection style={{ maxWidth: 900, margin: "0 auto", padding: "0 20px 40px", position: "relative", zIndex: 1 }}>
         <SectionHeader text="★ AS SEEN IN" />
         <PressSection />
+      </ScrollSection>
+
+      {/* ── RACE TO RAISE ── */}
+      <ScrollSection style={{ maxWidth: 860, margin: "0 auto", padding: "0 20px 40px", position: "relative", zIndex: 1 }}>
+        <SectionHeader text="★ THE STARTUP GAME" />
+        <RaceToRaiseBlock />
       </ScrollSection>
 
       {/* ── CONTACT ── */}

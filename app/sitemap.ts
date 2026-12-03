@@ -49,6 +49,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     })),
     {
+      url: `${baseUrl}/race-to-raise`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/play`,
       lastModified: now,
       changeFrequency: "monthly",
