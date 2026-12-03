@@ -13,6 +13,7 @@
 - [Resume](https://paramminhas.com/resume): Professional CV with 8 positions, skills matrix, education, and contact
 - [Press](https://paramminhas.com/press): All media coverage — VICE, CNBC-TV18, Storyboard18, Economic Times, and more
 - [Play Param Quest](https://paramminhas.com/play): Interactive Pokemon-style RPG telling 15 years of career as a game
+- [Race to Raise](https://paramminhas.com/race-to-raise): Free daily game ranking India's youngest startups by their chance of raising their next round, from public evidence (Startup India register, company filings, websites, news)
 
 ## Optional
 

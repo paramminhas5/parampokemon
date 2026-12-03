@@ -81,6 +81,17 @@ export function SeoContent() {
         </section>
 
         <section>
+          <h2>Side project: Race to Raise</h2>
+          <p>
+            Race to Raise is a free daily game by Param Minhas. Every day it ranks India&apos;s youngest startups
+            by their chance of raising their next round, using public evidence: the Startup India register,
+            company registrations, company websites and the news. Players make five calls per league and are
+            scored on whether those companies go on to raise.
+          </p>
+          <a href="/race-to-raise">Play Race to Raise</a>
+        </section>
+
+        <section>
           <h2>Career History</h2>
 
           <div>
