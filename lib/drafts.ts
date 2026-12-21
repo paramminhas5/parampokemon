@@ -8,6 +8,25 @@ import type { Post } from "./posts";
 
 export const DRAFTS: Post[] = [
   {
+    slug: "fred-again-india-tour-six-month-window",
+    title: "Fred again.. in India: the six month window, as I told The Economic Times",
+    description:
+      "Param Minhas, cofounder of Cats Can Dance, in The Economic Times on Fred again..'s India tour, and what the numbers for the Indian openers show two weeks later.",
+    date: "2026-12-21",
+    tag: "Credibility",
+    body: [
+      "The Economic Times ran a piece on 20 December about Fred again..'s India tour and the Indian electronic artists who opened for him. Khushi Vora spoke to the artists, to my cofounder Satwik Harisenani and to me at Cats Can Dance.",
+      "My point was about time. What used to take months of organic discovery can now happen over a single tour. The real test is the next three to six months, and whether that attention turns into international bookings, especially on the European summer festival circuit.",
+      "We track the openers at Cats Can Dance, so we can watch that window in real numbers. Between 7 December, after the Delhi show, and 21 December, five of the six openers we can read on Instagram went from 110,079 followers combined to 129,746, up 17.9%. Baalti grew 31.6% and Sijya 22%. Baalti's Spotify monthly listeners went from 31.1K to 37.2K.",
+      "Followers are the easy part. The harder part is the work in the weeks after: new music out while people are still listening, an agent who can take the calls, and a festival slot booked before the summer lineups close. That is the same thing I have worked on in every brand I have built. Attention is a short window, and it only counts if something is ready to catch it.",
+      "We will count again in mid January and mid March and publish what we find.",
+    ],
+    sources: [
+      { label: "The Economic Times: Fred again.. put Indian electronic music on the global stage (20 Dec 2026)", url: "https://economictimes.indiatimes.com/industry/media/entertainment/fred-agains-india-tour-puts-indian-electronic-music-on-the-global-stage/articleshow/136890039.cms" },
+      { label: "Cats Can Dance press page", url: "https://catscandance.com/press" },
+    ],
+  },
+  {
     slug: "what-google-changed-in-2026-and-what-we-did-at-cats-can-dance",
     title: "What Google changed in 2026, and what we did about it at Cats Can Dance",
     description:

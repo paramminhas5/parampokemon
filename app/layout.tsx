@@ -180,7 +180,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       { "@type": "Organization", name: "Hab Housing", description: "India's first branded budget-hospitality startups, bootstrapped to $120K+" },
       { "@type": "Organization", name: "GetRightPrice", description: "India's first price-comparison engine, angel-backed by Sidharth Rao (Webchutney)" },
     ],
+    subjectOf: [
+      {
+        "@type": "NewsArticle",
+        headline: "Fred again.. put Indian electronic music on the global stage",
+        url: "https://economictimes.indiatimes.com/industry/media/entertainment/fred-agains-india-tour-puts-indian-electronic-music-on-the-global-stage/articleshow/136890039.cms",
+        datePublished: "2026-12-20",
+        publisher: { "@type": "Organization", name: "The Economic Times", url: "https://economictimes.indiatimes.com" },
+      },
+      {
+        "@type": "NewsArticle",
+        headline: "Inside the Secret Lives of India's Gen Z Sneaker Resellers",
+        url: "https://www.vice.com/en/article/india-genz-sneakerheads-sneaker-resellers-hype/",
+        publisher: { "@type": "Organization", name: "VICE" },
+      },
+      {
+        "@type": "NewsArticle",
+        headline: "Sneaker Culture in India: Women buying as many sneakers as men, says SoleSearch's Param Minhas",
+        url: "https://www.storyboard18.com/how-it-works/sneaker-culture-in-india-women-are-buying-as-many-sneakers-as-men-says-solesearchs-param-minhas-2518.htm",
+        publisher: { "@type": "Organization", name: "Storyboard18" },
+      },
+    ],
     award: [
+      "Quoted in The Economic Times (December 2026) on Fred again..'s India tour and Indian electronic music",
       "Featured in VICE, CNBC-TV18, Storyboard18, Economic Times, Open Magazine, The Established, Business of Fashion",
       "SoleSearch — India's first sneaker convention format (SneakinOut, 3 seasons with Swiggy SteppinOut)",
     ],
