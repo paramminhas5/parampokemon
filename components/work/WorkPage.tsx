@@ -91,9 +91,17 @@ export function CaseBlock({ c, i }: { c: Case; i: number }) {
         {rest.length > 0 && (
           <div className={rest.length === 1 ? s.duoSide : `${s.caseThumbs} ${rest.some((p) => p.tall) ? s.caseThumbsTall : ""}`}>
             {rest.map((p) => (
-              <figure key={p.src} className={s.caseThumb}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.src} alt={p.alt} loading="lazy" />
+              <figure key={p.src} className={`${s.caseThumb} ${p.video ? s.caseVideo : ""}`}>
+                {p.video && p.href ? (
+                  <a href={p.href} target="_blank" rel="noopener" aria-label={p.alt}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.src} alt={p.alt} loading="lazy" />
+                    <span className={s.playDot} aria-hidden="true">▶</span>
+                  </a>
+                ) : (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img src={p.src} alt={p.alt} loading="lazy" />
+                )}
                 {p.credit && (
                   <figcaption>{p.href ? <a href={p.href} target="_blank" rel="noopener">{p.credit}</a> : p.credit}</figcaption>
                 )}
@@ -110,6 +118,16 @@ export function CaseBlock({ c, i }: { c: Case; i: number }) {
           </div>
         ))}
       </div>
+      {c.timeline && c.timeline.length > 0 && (
+        <ol className={s.timeline}>
+          {c.timeline.map((t) => (
+            <li key={t.y}>
+              <span className={s.tlYear}>{t.y}</span>
+              <span className={s.tlText}>{t.t}</span>
+            </li>
+          ))}
+        </ol>
+      )}
       <ul className={s.did}>
         {c.did.map((d) => (
           <li key={d}>{d}</li>

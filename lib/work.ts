@@ -31,7 +31,7 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export type Pic = { src: string; alt: string; credit?: string; href?: string; tall?: boolean };
+export type Pic = { src: string; alt: string; credit?: string; href?: string; tall?: boolean; video?: boolean };
 export type Case = {
   name: string;
   role: string;
@@ -43,6 +43,7 @@ export type Case = {
   metrics: { n: string; l: string }[];
   did: string[];
   press?: { outlet: string; url: string }[];
+  timeline?: { y: string; t: string }[];
 };
 
 // Selected work, biggest first. Photos are real: live-site screenshots (21 Dec 2026) or press photos credited
@@ -51,13 +52,16 @@ export const CASES: Case[] = [
   {
     name: "SoleSearch",
     role: "Co-founder and CEO",
-    years: "2022 to 2024",
+    years: "2020 to 2024",
     url: "https://www.vice.com/en/article/india-genz-sneakerheads-sneaker-resellers-hype/",
     urlLabel: "Read the VICE feature",
-    tagline: "Built India's leading sneaker and streetwear marketplace from a trading community into a brand people queued for, online and in stores.",
+    tagline: "Started as an Instagram page that pulled India's sneaker resellers into one place. Grew into the country's leading sneaker and streetwear marketplace, with stores, a festival and a brand people queued for.",
     pics: [
       { src: "/work/solesearch-concept-store.jpg", alt: "SoleSearch concept store sneaker wall, Mumbai", credit: "Luxebook", href: "https://luxebook.in/solesearch-launches-concept-store-for-luxury-sneakers/" },
-      { src: "/work/solesearch-rapport-store.jpg", alt: "SoleSearch store inside Rapport, Hyderabad", credit: "Images BoF", href: "https://www.imagesbof.in/rapport-x-solesearch-collaborative-store-in-hyderabad-brings-best-of-streetwear-footwear/" },
+      { src: "/work/solesearch-sneakinout.jpg", alt: "SneakinOut 3.0 by SoleSearch and Swiggy SteppinOut, Bengaluru", credit: "SneakinOut", href: "https://geo-traveller.com/gear-up-for-sneakinout-3-0-indias-premier-sneaker-and-lifestyle-festival/" },
+      { src: "/work/solesearch-site-promo.jpg", alt: "SoleSearch website launch film", credit: "Launch film", href: "https://www.youtube.com/watch?v=clyjgkVxWV0", video: true },
+      { src: "/work/solesearch-khar-store.jpg", alt: "SoleSearch flagship store in Khar, Mumbai", credit: "Khar store", href: "https://www.indianretailer.com/article/fashion-beauty/startup/solesearch-gen-z-radar-flagship-store-launch-khar" },
+      { src: "/work/solesearch-rapport-store.jpg", alt: "SoleSearch store inside Rapport, Hyderabad", credit: "Hyderabad", href: "https://www.imagesbof.in/rapport-x-solesearch-collaborative-store-in-hyderabad-brings-best-of-streetwear-footwear/" },
       { src: "/work/solesearch-sneaker-wall.jpg", alt: "SoleSearch sneaker wall at a live event", credit: "Storyboard18", href: "https://www.storyboard18.com/how-it-works/sneaker-culture-in-india-women-are-buying-as-many-sneakers-as-men-says-solesearchs-param-minhas-2518.htm" },
       { src: "/work/solesearch-vice.jpg", alt: "India's Gen Z sneaker resellers, VICE feature", credit: "VICE", href: "https://www.vice.com/en/article/india-genz-sneakerheads-sneaker-resellers-hype/" },
     ],
@@ -70,10 +74,18 @@ export const CASES: Case[] = [
       { n: "30+", l: "live events" },
     ],
     did: [
+      "Built everything first myself: the brand, the website and marketplace, the content, the drops, the stores and the events. Then hired the team to run it.",
       "Grew it with community, drops and press instead of paid traffic: 60,000 registered users at a ₹15,000 average order.",
-      "Created SneakinOut, a sneaker convention run for three seasons with Swiggy SteppinOut.",
-      "Opened a concept store in Mumbai and a store with Rapport in Hyderabad.",
+      "Created SneakinOut, India's sneaker festival, first with Dineout and then with Swiggy SteppinOut, in Mumbai, Bengaluru and other cities.",
+      "Opened a flagship store in Khar, Mumbai, and a store with Rapport in Hyderabad.",
       "Raised from Venture Catalysts, Anthill and Cornerstone, with Rannvijay Singha joining as co-founder. Ran a 40-person team.",
+    ],
+    timeline: [
+      { y: "2020", t: "An Instagram page that gathered India's sneaker resellers in one feed" },
+      { y: "2021", t: "SneakinOut launches with Dineout as a multi-city sneaker festival" },
+      { y: "2022", t: "The marketplace goes live: bid, buy and sell, every pair checked" },
+      { y: "2023", t: "₹6 crore round, Khar flagship, Rapport store, SneakinOut 3.0" },
+      { y: "2024", t: "VICE features SoleSearch in its story on India's Gen Z resellers" },
     ],
     press: [
       { outlet: "VICE", url: "https://www.vice.com/en/article/india-genz-sneakerheads-sneaker-resellers-hype/" },
@@ -81,7 +93,10 @@ export const CASES: Case[] = [
       { outlet: "Storyboard18", url: "https://www.storyboard18.com/how-it-works/sneaker-culture-in-india-women-are-buying-as-many-sneakers-as-men-says-solesearchs-param-minhas-2518.htm" },
       { outlet: "Business of Fashion", url: "https://businessoffashion.com/articles/global-markets/when-will-indias-streetwear-scene-become-big-business/" },
       { outlet: "Open", url: "https://openthemagazine.com/feature/second-coming-2/" },
+      { outlet: "The Established", url: "https://www.theestablished.com/style/sneakers/can-indias-sneaker-reseller-business-survive-the-global-sneaker-hype-crash" },
+      { outlet: "Indian Retailer", url: "https://www.indianretailer.com/article/fashion-beauty/startup/solesearch-gen-z-radar-flagship-store-launch-khar" },
       { outlet: "Entrackr", url: "https://entrackr.com/2023/05/street-culture-brand-solesearch-raises-maiden-fund/" },
+      { outlet: "PR Newswire", url: "https://www.prnewswire.com/in/news-releases/steppinout-by-dineout-amp-sole-search-india-launches-sneakinout-india-s-largest-sneaker-fest-811406055.html" },
     ],
   },
   {
