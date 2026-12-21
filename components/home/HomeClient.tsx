@@ -687,7 +687,7 @@ export function HomeClient() {
       position: "relative",
       overflow: "hidden",
     }}>
-      <style>{PRESS_START_GLOW}{BG_ANIMATIONS}</style>
+      <style>{PRESS_START_GLOW + BG_ANIMATIONS}</style>
       <ScrollProgress />
 
       {/* Animated background layers */}
