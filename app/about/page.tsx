@@ -93,7 +93,6 @@ export default function AboutPage() {
       "https://twitter.com/paramminhas",
       "https://catscandance.com",
       "https://hyperiterate.com",
-      "https://open.spotify.com/artist/catscandance",
     ],
     award: [
       "Featured in VICE, CNBC-TV18, Storyboard18, Economic Times, Open Magazine, The Established, Business of Fashion",

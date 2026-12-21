@@ -144,7 +144,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       "https://twitter.com/paramminhas",
       "https://catscandance.com",
       "https://hyperiterate.com",
-      "https://open.spotify.com/artist/catscandance",
       "https://www.crunchbase.com/person/param-minhas",
       "https://tracxn.com/d/companies/hab-housing/__e1-Y8yk6fIQg8I52LcHihc_D17fv5S22nK1cO0xNuXA",
       "https://wellfound.com/company/investopad/people",
