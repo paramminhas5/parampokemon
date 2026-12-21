@@ -708,7 +708,7 @@ export const CONTACT = {
   twitter: "https://twitter.com/paramminhas",
   github: "https://github.com/paramminhas5",
   iterate: "https://hyperiterate.com",
-  iterateWork: "https://preview--iterateblack.lovable.app/work",
+  iterateWork: "https://www.hyperiterate.com/work",
   fere: "https://www.fereai.xyz/app",
   quartic: "https://www.quartic.ai",
   investopad: "https://wellfound.com/company/investopad/people",
@@ -716,6 +716,8 @@ export const CONTACT = {
 };
 
 export const PRESS: { outlet: string; title: string; url: string }[] = [
+  { outlet: "The Economic Times", title: "Fred again.. put Indian electronic music on the global stage (2026)",
+    url: "https://economictimes.indiatimes.com/industry/media/entertainment/fred-agains-india-tour-puts-indian-electronic-music-on-the-global-stage/articleshow/136890039.cms" },
   { outlet: "VICE", title: "Inside the Secret Lives of India's Gen Z Sneaker Resellers",
     url: "https://www.vice.com/en/article/india-genz-sneakerheads-sneaker-resellers-hype/" },
   { outlet: "CNBC-TV18", title: "Broadcast interview — Param Minhas & Prabal Baghla on India's sneaker culture",
@@ -792,7 +794,7 @@ export const COMPANY_LINKS: Record<string, { url: string; label?: string }[]> = 
   ],
   iterate: [
     { url: "https://hyperiterate.com", label: "hyperiterate.com" },
-    { url: "https://preview--iterateblack.lovable.app/work", label: "Our Work" },
+    { url: "https://www.hyperiterate.com/work", label: "Our Work" },
   ],
   sole: [
     { url: "https://www.vice.com/en/article/india-genz-sneakerheads-sneaker-resellers-hype/", label: "VICE Feature" },
