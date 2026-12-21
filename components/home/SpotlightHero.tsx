@@ -292,7 +292,7 @@ export function SpotlightHero() {
             letterSpacing: "0.01em",
           }}
         >
-          Builder · Designer · Creative Director
+          Co-founder, Cats Can Dance
         </motion.p>
         <motion.p
           initial={{ opacity: 0 }}
@@ -307,7 +307,7 @@ export function SpotlightHero() {
             lineHeight: 1.6,
           }}
         >
-          Growth &amp; Brand Leadership · GTM · AI-Native Marketing · Product
+          Building the home for India&apos;s independent music scene
         </motion.p>
 
         <motion.div

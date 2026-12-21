@@ -5,10 +5,10 @@ import { SkipToContent } from "@/components/SkipToContent";
 export const metadata: Metadata = {
   metadataBase: new URL("https://paramminhas.com"),
   title: {
-    default: "Param Minhas — Builder · Designer · Creative Director | Founder of Iterate | 15+ Years, $6M+ GMV",
+    default: "Param Minhas: Co-founder of Cats Can Dance | Brand builder, 15+ years, $6M+ GMV",
     template: "%s | Param Minhas",
   },
-  description: "Param Minhas is a founder, creative director, and growth operator with 15+ years across AI, e-commerce, sneakers, music, and marketing. Currently running Iterate — an AI-native marketing agency. Previously CEO at SoleSearch ($6M+ GMV, 350K+ community), CMO at Fere.ai, Partner at Good Capital (Meesho, Entri, Simsim). Based in Bengaluru, India.",
+  description: "Param Minhas is the co-founder of Cats Can Dance, the platform for India's independent and electronic music scene, which he is building in Bengaluru with Satwik Harisenani. He has spent 15+ years building brands from zero: CEO of SoleSearch ($6M+ GMV, 350K+ community), founder of the marketing studio Iterate, CMO at Fere.ai and Partner at Good Capital.",
   keywords: [
     // Name variations
     "Param Minhas", "Param Minhas resume", "Param Minhas portfolio", "Param Minhas LinkedIn",
@@ -39,8 +39,8 @@ export const metadata: Metadata = {
   category: "technology",
   classification: "Personal Portfolio",
   openGraph: {
-    title: "Param Minhas — Builder · Designer · Creative Director",
-    description: "15+ years building. $6M+ GMV. 350K+ community. Founder of Iterate (AI-native marketing agency) & Cats Can Dance (culture platform). Previously: SoleSearch, Fere.ai, Good Capital.",
+    title: "Param Minhas: Co-founder of Cats Can Dance",
+    description: "Co-founder of Cats Can Dance, the platform for India's independent and electronic music scene. 15+ years building brands: SoleSearch ($6M+ GMV, 350K+ community), Iterate, Fere.ai, Good Capital.",
     type: "profile",
     url: "https://paramminhas.com",
     siteName: "Param Quest — Playable Portfolio",
@@ -50,8 +50,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Param Minhas — Builder · Designer · Creative Director",
-    description: "15+ years building. $6M+ GMV. 350K+ community. AI-native marketing agency founder. Playable portfolio RPG.",
+    title: "Param Minhas: Co-founder of Cats Can Dance",
+    description: "Co-founder of Cats Can Dance, the platform for India's independent and electronic music scene. 15+ years building brands. Playable portfolio RPG.",
     creator: "@paramminhas",
     site: "@paramminhas",
   },
@@ -104,9 +104,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     name: "Param Minhas",
     givenName: "Param",
     familyName: "Minhas",
-    jobTitle: "Founder & Creative Director",
+    jobTitle: "Co-founder, Cats Can Dance",
     disambiguatingDescription: "Indian brand builder and creative director in culture, design and music; built and ran SoleSearch; founder of Cats Can Dance and Iterate; music as Merman.",
-    description: "Brand builder and creative director with 15+ years across e-commerce, AI, sneakers, streetwear, music, and AI-native marketing. Built and ran SoleSearch, India's leading sneaker and streetwear marketplace ($6M+ GMV, 350K+ community, 40-person team at peak). Currently running Cats Can Dance (culture platform for India's music scene) and Iterate (AI-native marketing agency). Reaches 170K+ followers across the Instagram pages he runs.",
+    description: "Co-founder of Cats Can Dance, the platform for India's independent and electronic music scene (artist pages, nights and bookings), built in Bengaluru with Satwik Harisenani. Brand builder with 15+ years across e-commerce, AI, sneakers, streetwear and music. Built and ran SoleSearch, India's leading sneaker and streetwear marketplace ($6M+ GMV, 350K+ community, 40-person team at peak). Also runs the marketing studio Iterate. Reaches 170K+ followers across the Instagram pages he runs.",
     url: "https://paramminhas.com",
     email: "minhas.param@gmail.com",
     image: "https://paramminhas.com/opengraph-image",
@@ -133,7 +133,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         "@id": "https://catscandance.com/#org",
         name: "Cats Can Dance",
         url: "https://catscandance.com",
-        description: "Culture-discovery platform spanning music, fashion, and pet care",
+        description: "Platform for India's independent and electronic music scene: artist pages, nights and bookings",
         foundingDate: "2026-03",
         founder: { "@id": "https://paramminhas.com/#person" },
       },

@@ -27,7 +27,7 @@ export function SeoContent() {
       <article itemScope itemType="https://schema.org/Person">
         {/* Speakable-optimized blocks — 50-100 word declarative statements for AI/voice citation */}
         <div id="speakable-summary">
-          Param Minhas is a founder, creative director, and growth operator based in Bengaluru, India with fifteen years of experience. He currently runs Iterate, an AI-native marketing agency with a ninety-person network, and Cats Can Dance, a culture-discovery platform. He previously served as CEO of SoleSearch where he generated over six million dollars in revenue and built a community of three hundred fifty thousand people.
+          Param Minhas is the co-founder of Cats Can Dance, the platform for India's independent and electronic music scene (artist pages, nights across India and bookings), which he is building in Bengaluru with Satwik Harisenani. He has fifteen years of experience building brands from zero and also runs the marketing studio Iterate. He previously served as CEO of SoleSearch where he generated over six million dollars in revenue and built a community of three hundred fifty thousand people.
         </div>
         <div id="speakable-current">
           Iterate is an AI-native marketing agency founded by Param Minhas in January twenty twenty-six. The agency operates with a ninety-person network across strategy, creative, and engineering. Current clients include the largest EV charging network in India, a new international airport, a leading online travel platform, a fintech and a co-living brand. The agency website is hyperiterate dot com.
@@ -37,12 +37,11 @@ export function SeoContent() {
         </div>
 
         <h1 itemProp="name">Param Minhas</h1>
-        <p itemProp="jobTitle">Founder & Creative Director</p>
+        <p itemProp="jobTitle">Co-founder, Cats Can Dance</p>
         <p itemProp="description">
-          Builder, designer, and creative director with 15+ years across e-commerce, AI,
-          real estate, sneakers, music, and AI-native marketing. Currently running Iterate —
-          an AI-native marketing agency — and Cats Can Dance,
-          a culture-discovery platform. Based in Bengaluru, India.
+          Co-founder of Cats Can Dance, the platform for India&apos;s independent and electronic
+          music scene, built in Bengaluru with Satwik Harisenani. Brand builder with 15+ years across
+          e-commerce, AI, sneakers and music. Also runs the marketing studio Iterate.
         </p>
 
         <section>
@@ -218,7 +217,7 @@ export function SeoContent() {
           <h2>Frequently Asked Questions</h2>
 
           <h3>Who is Param Minhas?</h3>
-          <p>Param Minhas is a founder, creative director, and growth operator based in Bengaluru, India. He has 15+ years of experience across e-commerce, AI, real estate, sneakers, music, and AI-native marketing. He currently runs Iterate (an AI-native marketing agency) and Cats Can Dance (a culture platform). Previously, he was CEO at SoleSearch ($6M+ GMV, 350K+ community), CMO at Fere.ai, and Partner at Good Capital (portfolio: Meesho, Entri, Simsim).</p>
+          <p>Param Minhas is the co-founder of Cats Can Dance, the platform for India&apos;s independent and electronic music scene, which he is building in Bengaluru with Satwik Harisenani. He has 15+ years of experience building brands across e-commerce, AI, sneakers and music, and also runs the marketing studio Iterate. Previously, he was CEO at SoleSearch ($6M+ GMV, 350K+ community), CMO at Fere.ai, and Partner at Good Capital (portfolio: Meesho, Entri, Simsim).</p>
 
           <h3>What is Iterate?</h3>
           <p>Iterate is an AI-native marketing agency founded by Param Minhas in January 2026. It has a five-person core team and a partner network across strategy, creative, and engineering. Clients include the largest EV charging network in India, a new international airport, a leading online travel platform, a fintech and a co-living brand. The agency website is hyperiterate.com.</p>

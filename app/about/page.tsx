@@ -2,8 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Param Minhas — Founder, Creative Director & Growth Operator | Bengaluru, India",
-  description: "Param Minhas is a founder, creative director, and growth operator based in Bengaluru, India with 15+ years of experience. Currently Founder & Creative Director at Iterate (AI-native marketing agency) and Cats Can Dance (culture platform). Previously CEO at SoleSearch ($6M+ GMV), CMO at Fere.ai, Partner at Good Capital (Meesho, Entri, Simsim). BE Computer Science, Pune University.",
+  title: "About Param Minhas: Co-founder of Cats Can Dance | Bengaluru, India",
+  description: "Param Minhas is the co-founder of Cats Can Dance, the platform for India's independent and electronic music scene, built in Bengaluru with Satwik Harisenani. 15+ years building brands; also runs the marketing studio Iterate. Previously CEO at SoleSearch ($6M+ GMV), CMO at Fere.ai, Partner at Good Capital (Meesho, Entri, Simsim). BE Computer Science, Pune University.",
   keywords: [
     "Param Minhas", "who is Param Minhas", "Param Minhas bio", "Param Minhas about",
     "Param Minhas founder", "Param Minhas Iterate", "Param Minhas Bengaluru",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     canonical: "https://paramminhas.com/about",
   },
   openGraph: {
-    title: "About Param Minhas — Founder, Creative Director & Growth Operator",
+    title: "About Param Minhas: Co-founder of Cats Can Dance",
     description: "15+ years building. $6M+ GMV. 350K+ community. The full story of Param Minhas — from India's first chatbot to running an AI-native marketing agency.",
     type: "profile",
     url: "https://paramminhas.com/about",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Param Minhas — Founder, Creative Director & Growth Operator",
+    title: "About Param Minhas: Co-founder of Cats Can Dance",
     description: "15+ years building across AI, sneakers, music, and marketing. The full story.",
     creator: "@paramminhas",
   },
@@ -39,7 +39,7 @@ export default function AboutPage() {
     name: "Param Minhas",
     givenName: "Param",
     familyName: "Minhas",
-    jobTitle: "Founder & Creative Director",
+    jobTitle: "Co-founder, Cats Can Dance",
     description: "Param Minhas is a founder, creative director, and growth operator based in Bengaluru, India with 15+ years across e-commerce, AI, real estate, sneakers, music, and AI-native marketing.",
     url: "https://paramminhas.com/about",
     email: "minhas.param@gmail.com",
@@ -148,7 +148,7 @@ export default function AboutPage() {
             Param Minhas
           </h1>
           <p style={{ fontSize: 18, color: "#4a5a7a", margin: "0 0 8px", fontWeight: 600 }}>
-            Founder & Creative Director
+            Co-founder, Cats Can Dance
           </p>
           <p style={{ fontSize: 14, color: "#6a6a8a", margin: "0 0 20px" }}>
             Bengaluru, India · 15+ years building
@@ -170,7 +170,7 @@ export default function AboutPage() {
 
           <div style={{ fontSize: 15, lineHeight: 1.8, color: "#2a2a4a" }}>
             <p style={{ marginBottom: 16 }}>
-              Param Minhas is a founder, creative director, and growth operator based in Bengaluru, India. Over 15 years, he has built companies and brands across e-commerce, artificial intelligence, real estate, sneaker culture, music, and AI-native marketing.
+              Param Minhas is the co-founder of Cats Can Dance, the platform for India's independent and electronic music scene (artist pages, nights across India and bookings), which he is building in Bengaluru with Satwik Harisenani. Over 15 years, he has built companies and brands across e-commerce, artificial intelligence, real estate, sneaker culture, music, and AI-native marketing.
             </p>
             <p style={{ marginBottom: 16 }}>
               He is known for building from zero — not inheriting momentum. Every company he has led started without an existing audience, without a playbook, and in most cases without venture backing. The range across industries is deliberate: each chapter compounds on the last, creating a rare combination of operational, creative, and technical skill that defines his approach to building.
