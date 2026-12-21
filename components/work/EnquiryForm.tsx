@@ -5,8 +5,14 @@ import s from "./work.module.css";
 const NEEDS = ["Brand building", "Marketing and growth", "Websites", "Fractional CMO", "Something else"];
 const BUDGETS = ["Under $2K", "$2K to $5K", "$5K to $15K", "$15K+", "Not sure yet"];
 
-export function EnquiryForm({ source = "work", compact = false }: { source?: string; compact?: boolean }) {
-  const [needs, setNeeds] = useState<string[]>([]);
+export function EnquiryForm({
+  source = "work",
+  compact = false,
+  company = "",
+  message = "",
+  needs: startNeeds = [],
+}: { source?: string; compact?: boolean; company?: string; message?: string; needs?: string[] }) {
+  const [needs, setNeeds] = useState<string[]>(startNeeds);
   const [budget, setBudget] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [err, setErr] = useState("");
@@ -87,7 +93,7 @@ export function EnquiryForm({ source = "work", compact = false }: { source?: str
       </div>
       <label className={s.field}>
         <span className={s.label}>Company or website</span>
-        <input name="company" autoComplete="organization" className={s.input} />
+        <input name="company" autoComplete="organization" className={s.input} defaultValue={company} />
       </label>
       {!compact && (
         <fieldset className={s.fieldset}>
@@ -109,7 +115,7 @@ export function EnquiryForm({ source = "work", compact = false }: { source?: str
       )}
       <label className={s.field}>
         <span className={s.label}>What are you working on?</span>
-        <textarea name="message" rows={compact ? 3 : 4} className={s.input} />
+        <textarea name="message" rows={compact ? 3 : 4} className={s.input} defaultValue={message} />
       </label>
       <input name="website_url" tabIndex={-1} autoComplete="off" className={s.hp} aria-hidden="true" />
       <button type="submit" className={s.submit} disabled={state === "sending"}>

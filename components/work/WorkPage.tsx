@@ -30,6 +30,7 @@ function Hero({ v }: { v: WorkVariant }) {
           <a href="#work" className={s.ctaGhost}>See the work</a>
         </div>
       )}
+      <Link href="/work/check" className={s.checkLink}>Free: see what Google and WhatsApp show for your site →</Link>
       <div className={s.stats}>
         {STATS.map(([n, l]) => (
           <div key={l} className={s.stat}>
