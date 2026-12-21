@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CASES, CLIENTS, EARLIER, MORE, SERVICES, type Case } from "@/lib/work";
+import { CASES, EARLIER, MORE, SERVICES, type Case } from "@/lib/work";
 import { PRESS_ARTICLES } from "@/lib/press";
 import { EnquiryForm } from "./EnquiryForm";
 import s from "./work.module.css";
@@ -12,7 +12,7 @@ const STATS = [
   ["15+", "years building"],
   ["$6M+", "GMV at SoleSearch"],
   ["350K+", "community built"],
-  ["7", "Iterate clients"],
+  ["2013", "first AI chatbot"],
 ];
 
 function Hero({ v }: { v: WorkVariant }) {
@@ -24,7 +24,7 @@ function Hero({ v }: { v: WorkVariant }) {
       </h1>
       <p className={s.lead}>
         I co-founded Cats Can Dance, the platform for India&apos;s independent music scene, and I&apos;ve spent 15 years building brands from zero,
-        including SoleSearch ($6M+ in sales) and the studio Iterate. Alongside CCD I take on a few brand, marketing, website and fractional CMO projects at a time.
+        including SoleSearch ($6M+ in sales), Hab Housing and AI agents before they had a name. Alongside CCD I take on a few brand, marketing, website and fractional CMO projects at a time.
       </p>
       {v !== "c" && (
         <div className={s.heroCtas}>
@@ -66,8 +66,40 @@ function Services() {
   );
 }
 
+function TextCase({ c, i }: { c: Case; i: number }) {
+  return (
+    <article className={s.case} id={`case-${i}`}>
+      <div className={s.caseHead}>
+        <span className={s.caseIndex}>{String(i + 1).padStart(2, "0")}</span>
+        <div>
+          <h3 className={s.caseName}>{c.name}</h3>
+          <div className={s.caseRole}>{c.role} · {c.years}</div>
+        </div>
+      </div>
+      <p className={s.caseTagline}>{c.tagline}</p>
+      <div className={s.metrics}>
+        {c.metrics.map((m) => (
+          <div key={m.l} className={s.metric}>
+            <div className={s.metricN}>{m.n}</div>
+            <div className={s.metricL}>{m.l}</div>
+          </div>
+        ))}
+      </div>
+      <ul className={s.did}>
+        {c.did.map((d) => (
+          <li key={d}>{d}</li>
+        ))}
+      </ul>
+      {c.url && (
+        <a href={c.url} target="_blank" rel="noopener" className={s.caseLink}>{c.urlLabel || c.url} ↗</a>
+      )}
+    </article>
+  );
+}
+
 export function CaseBlock({ c, i }: { c: Case; i: number }) {
   const [big, ...rest] = c.pics;
+  if (!big) return <TextCase c={c} i={i} />;
   return (
     <article className={s.case} id={`case-${i}`}>
       <div className={s.caseHead}>
@@ -84,7 +116,7 @@ export function CaseBlock({ c, i }: { c: Case; i: number }) {
           <img src={big.src} alt={big.alt} loading={i === 0 ? "eager" : "lazy"} />
           {big.credit && (
             <figcaption>
-              Photo: {big.href ? <a href={big.href} target="_blank" rel="noopener">{big.credit}</a> : big.credit}
+              {big.credit === "SlideShare" ? "Deck: " : "Photo: "}{big.href ? <a href={big.href} target="_blank" rel="noopener">{big.credit}</a> : big.credit}
             </figcaption>
           )}
         </figure>
@@ -155,26 +187,6 @@ function Built() {
   );
 }
 
-function Clients() {
-  return (
-    <section className={s.section} id="clients">
-      <h2 className={s.h2}>Clients through Iterate</h2>
-      <div className={s.clients}>
-        {CLIENTS.map((c) => (
-          <div key={c.name} className={s.client}>
-            <div className={s.clientName}>{c.name}</div>
-            <div className={s.clientField}>{c.field}</div>
-            <p className={s.clientResult}>{c.result}</p>
-          </div>
-        ))}
-      </div>
-      <a href="https://www.hyperiterate.com/work" target="_blank" rel="noopener" className={s.more}>
-        Case studies on hyperiterate.com ↗
-      </a>
-    </section>
-  );
-}
-
 function Press() {
   return (
     <section className={s.section} id="press">
@@ -229,7 +241,6 @@ export function WorkPage() {
         </div>
         <Services />
         <Built />
-        <Clients />
         <Press />
         <Earlier />
         <section className={`${s.section} ${s.enquire}`}>

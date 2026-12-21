@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { WorkPage } from "@/components/work/WorkPage";
-import { SERVICES, CLIENTS } from "@/lib/work";
+import { SERVICES } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Work with Param Minhas: brand building, marketing, websites and fractional CMO",
   description:
-    "Hire Param Minhas for brand building, marketing and growth, websites and fractional CMO work. 15+ years: SoleSearch ($6M+ GMV), Cats Can Dance, Iterate. Clients include ChargeZone, Noida International Airport and Rajasthan Tourism.",
+    "Hire Param Minhas for brand building, marketing and growth, websites and fractional CMO work. Co-founder of Cats Can Dance. Built SoleSearch ($6M+ GMV, 350K+ community), Hab Housing before OYO, and AI chatbots from 2013.",
   alternates: { canonical: "https://paramminhas.com/work" },
   openGraph: {
     title: "Work with Param Minhas",
-    description: "Brand building, marketing, websites and fractional CMO. SoleSearch, Cats Can Dance, Iterate.",
+    description: "Brand building, marketing, websites and fractional CMO. SoleSearch, Cats Can Dance, Hab Housing, Octo.",
     url: "https://paramminhas.com/work",
     type: "website",
   },
@@ -36,7 +36,6 @@ export default function Page() {
     },
     knowsAbout: ["Brand building", "Fractional CMO", "Growth marketing", "Website design", "SEO", "Generative Engine Optimization", "Creative direction"],
     review: undefined,
-    subjectOf: CLIENTS.map((c) => ({ "@type": "CreativeWork", name: `${c.name}: ${c.result}` })),
   };
   return (
     <>
