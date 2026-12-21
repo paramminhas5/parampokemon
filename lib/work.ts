@@ -86,7 +86,7 @@ export const CASES: Case[] = [
   },
   {
     name: "Cats Can Dance",
-    role: "Founder",
+    role: "Co-founder, with Satwik Harisenani",
     years: "2026 to now",
     url: "https://catscandance.com",
     urlLabel: "catscandance.com",

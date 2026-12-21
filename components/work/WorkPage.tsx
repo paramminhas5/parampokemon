@@ -6,6 +6,8 @@ import s from "./work.module.css";
 
 type WorkVariant = "a" | "b" | "c";
 
+const SLUG: Record<string, string> = { brand: "brand-building", marketing: "marketing", websites: "websites", cmo: "fractional-cmo" };
+
 const STATS = [
   ["15+", "years building"],
   ["$6M+", "GMV at SoleSearch"],
@@ -49,7 +51,7 @@ function Services() {
       <h2 className={s.h2}>What I do</h2>
       <div className={s.services}>
         {SERVICES.map((x) => (
-          <a key={x.id} href="#enquire" className={s.service}>
+          <a key={x.id} href={`/work/${SLUG[x.id] || ""}`} className={s.service}>
             <div className={s.serviceName}>{x.name}</div>
             <p className={s.serviceLine}>{x.line}</p>
             <ul className={s.serviceList}>
@@ -64,7 +66,7 @@ function Services() {
   );
 }
 
-function CaseBlock({ c, i }: { c: Case; i: number }) {
+export function CaseBlock({ c, i }: { c: Case; i: number }) {
   const [big, ...rest] = c.pics;
   return (
     <article className={s.case} id={`case-${i}`}>

@@ -3,8 +3,8 @@
 .light { --bg: #ffffff; --panel: #f4f7fc; --line: #d8e0ee; --text: #121a2e; --muted: #56617a; --accent: #2563eb; --accent2: #b45309; --onAccent: #ffffff; background: var(--bg); color: var(--text); }
 
 .nav { position: sticky; top: 0; z-index: 20; display: flex; gap: 8px; align-items: center; padding: 10px 16px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.navLink { font-family: var(--font-pixel); font-size: 9px; color: var(--muted); text-decoration: none; padding: 8px 6px; }
-.navCta { margin-left: auto; font-family: var(--font-pixel); font-size: 9px; padding: 10px 12px; background: var(--accent); color: var(--onAccent); text-decoration: none; border-radius: 4px; }
+.navLink { white-space: nowrap; font-family: var(--font-pixel); font-size: 9px; color: var(--muted); text-decoration: none; padding: 8px 6px; }
+.navCta { margin-left: auto; white-space: nowrap; font-family: var(--font-pixel); font-size: 9px; padding: 10px 12px; background: var(--accent); color: var(--onAccent); text-decoration: none; border-radius: 4px; }
 
 .main { max-width: 1040px; margin: 0 auto; padding: 0 18px 72px; }
 .hero { padding: 40px 0 8px; }
