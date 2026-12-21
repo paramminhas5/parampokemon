@@ -13,19 +13,27 @@ export function ContactForm() {
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
 
-  function handleSubmit(e: React.FormEvent) {
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const subject = encodeURIComponent(
-      `${purpose || "General"}: From ${name || "Someone"}`
-    );
-    const body = encodeURIComponent(
-      `Hi Param,\n\n${message}\n\n—\n${name}\n${email}`
-    );
-    window.open(
-      `mailto:minhas.param@gmail.com?subject=${subject}&body=${body}`,
-      "_blank"
-    );
-    setSent(true);
+    setBusy(true);
+    setFailed(false);
+    try {
+      const res = await fetch("/api/enquire", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message, services: [], source: `home:${purpose || "General"}` }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error("send_failed");
+      setSent(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -46,14 +54,14 @@ export function ContactForm() {
               fontFamily: "var(--font-pixel)", fontSize: 12,
               color: "#7ce0ff", marginBottom: 12,
             }}>
-              ★ EMAIL CLIENT OPENED
+              ★ MESSAGE SENT
             </div>
             <div style={{
               fontFamily: "var(--font-mono)", fontSize: 15,
               color: "#8aa0c0", lineHeight: 1.5,
             }}>
-              Your message should be ready to send in your email app.<br />
-              Or email directly:{" "}
+              Param replies to every message himself, usually within a day.<br />
+              Urgent? Email{" "}
               <a href="mailto:minhas.param@gmail.com" style={{ color: "#7ce0ff", textDecoration: "none" }}>
                 minhas.param@gmail.com
               </a>
@@ -204,14 +212,15 @@ export function ContactForm() {
                 type="submit"
                 className="pq-btn pq-btn-primary"
                 style={{ fontSize: 10, padding: "12px 24px" }}
+                disabled={busy}
               >
-                SEND →
+                {busy ? "SENDING..." : "SEND →"}
               </button>
               <span style={{
                 fontFamily: "var(--font-mono)", fontSize: 13,
                 color: "#3a5070",
               }}>
-                Or email directly:{" "}
+                {failed ? "That didn't go through. Email directly: " : "Or email directly: "}
                 <a href="mailto:minhas.param@gmail.com" style={{ color: "#5a7a9a", textDecoration: "none" }}>
                   minhas.param@gmail.com
                 </a>
