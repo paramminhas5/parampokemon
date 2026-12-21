@@ -31,77 +31,125 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export type Project = {
+export type Pic = { src: string; alt: string; credit?: string; href?: string; tall?: boolean };
+export type Case = {
   name: string;
   role: string;
   years: string;
   url?: string;
-  shot?: string; // /work/<file>.jpg, a real screenshot of the live site
-  what: string;
-  numbers: string[];
-  kind: "built" | "client";
+  urlLabel?: string;
+  tagline: string;
+  pics: Pic[]; // first one is the big picture
+  metrics: { n: string; l: string }[];
+  did: string[];
+  press?: { outlet: string; url: string }[];
 };
 
-export const BUILT: Project[] = [
+// Selected work, biggest first. Photos are real: live-site screenshots (21 Dec 2026) or press photos credited
+// to the outlet and linked to the article.
+export const CASES: Case[] = [
+  {
+    name: "SoleSearch",
+    role: "Co-founder and CEO",
+    years: "2022 to 2024",
+    url: "https://www.vice.com/en/article/india-genz-sneakerheads-sneaker-resellers-hype/",
+    urlLabel: "Read the VICE feature",
+    tagline: "Built India's leading sneaker and streetwear marketplace from a trading community into a brand people queued for, online and in stores.",
+    pics: [
+      { src: "/work/solesearch-concept-store.jpg", alt: "SoleSearch concept store sneaker wall, Mumbai", credit: "Luxebook", href: "https://luxebook.in/solesearch-launches-concept-store-for-luxury-sneakers/" },
+      { src: "/work/solesearch-rapport-store.jpg", alt: "SoleSearch store inside Rapport, Hyderabad", credit: "Images BoF", href: "https://www.imagesbof.in/rapport-x-solesearch-collaborative-store-in-hyderabad-brings-best-of-streetwear-footwear/" },
+      { src: "/work/solesearch-sneaker-wall.jpg", alt: "SoleSearch sneaker wall at a live event", credit: "Storyboard18", href: "https://www.storyboard18.com/how-it-works/sneaker-culture-in-india-women-are-buying-as-many-sneakers-as-men-says-solesearchs-param-minhas-2518.htm" },
+      { src: "/work/solesearch-vice.jpg", alt: "India's Gen Z sneaker resellers, VICE feature", credit: "VICE", href: "https://www.vice.com/en/article/india-genz-sneakerheads-sneaker-resellers-hype/" },
+    ],
+    metrics: [
+      { n: "$6M+", l: "GMV, 2022 to 2024" },
+      { n: "350K+", l: "community" },
+      { n: "250K", l: "monthly sessions, peak 310K" },
+      { n: "₹2Cr+", l: "peak month" },
+      { n: "$795K", l: "raised" },
+      { n: "30+", l: "live events" },
+    ],
+    did: [
+      "Grew it with community, drops and press instead of paid traffic: 60,000 registered users at a ₹15,000 average order.",
+      "Created SneakinOut, a sneaker convention run for three seasons with Swiggy SteppinOut.",
+      "Opened a concept store in Mumbai and a store with Rapport in Hyderabad.",
+      "Raised from Venture Catalysts, Anthill and Cornerstone, with Rannvijay Singha joining as co-founder. Ran a 40-person team.",
+    ],
+    press: [
+      { outlet: "VICE", url: "https://www.vice.com/en/article/india-genz-sneakerheads-sneaker-resellers-hype/" },
+      { outlet: "Forbes India", url: "https://www.forbesindia.com/article/storyboard18/india-is-sneaking-in-a-billiondollar-industry-in-shoe-boxes/75671/1" },
+      { outlet: "Storyboard18", url: "https://www.storyboard18.com/how-it-works/sneaker-culture-in-india-women-are-buying-as-many-sneakers-as-men-says-solesearchs-param-minhas-2518.htm" },
+      { outlet: "Business of Fashion", url: "https://businessoffashion.com/articles/global-markets/when-will-indias-streetwear-scene-become-big-business/" },
+      { outlet: "Open", url: "https://openthemagazine.com/feature/second-coming-2/" },
+      { outlet: "Entrackr", url: "https://entrackr.com/2023/05/street-culture-brand-solesearch-raises-maiden-fund/" },
+    ],
+  },
   {
     name: "Cats Can Dance",
     role: "Founder",
     years: "2026 to now",
     url: "https://catscandance.com",
-    shot: "/work/catscandance.jpg",
-    what: "India's platform for independent and electronic music: nights, artist pages, bookings and alerts. Brand, product, site and growth.",
-    numbers: ["1,000+ artists", "2,000+ nights", "Quoted in The Economic Times"],
-    kind: "built",
+    urlLabel: "catscandance.com",
+    tagline: "India's home for independent and electronic music: every good night, every artist, and a way to book them.",
+    pics: [
+      { src: "/work/catscandance.jpg", alt: "Cats Can Dance home page" },
+      { src: "/work/ccd-whats-on.jpg", alt: "What's on in India, Cats Can Dance", tall: true },
+      { src: "/work/ccd-artists.jpg", alt: "Artists in India, Cats Can Dance", tall: true },
+      { src: "/work/ccd-press.jpg", alt: "Cats Can Dance press page", tall: true },
+    ],
+    metrics: [
+      { n: "1,160", l: "artist pages" },
+      { n: "253", l: "nights live across 23 cities" },
+      { n: "449", l: "artists on upcoming lineups" },
+    ],
+    did: [
+      "Brand, product, design and growth: nights, artist pages, bookings, alerts and fan rewards.",
+      "Search and AI visibility: artist pages built to rank and to be the source ChatGPT cites.",
+      "Quoted in The Economic Times on Fred again..'s India tour and the openers' numbers.",
+    ],
+    press: [{ outlet: "The Economic Times", url: "https://economictimes.indiatimes.com/industry/media/entertainment/fred-agains-india-tour-puts-indian-electronic-music-on-the-global-stage/articleshow/136890039.cms" }],
   },
   {
     name: "Iterate",
     role: "Founder and creative director",
     years: "2026 to now",
-    url: "https://www.hyperiterate.com",
-    shot: "/work/iterate.jpg",
-    what: "AI-native marketing studio. A five-person pod with AI agents doing what agencies staff thirty people for.",
-    numbers: ["7 client engagements", "ChargeZone shipped in 6 weeks"],
-    kind: "built",
+    url: "https://www.hyperiterate.com/work",
+    urlLabel: "Case studies on hyperiterate.com",
+    tagline: "An AI-native marketing studio: a five-person pod with AI agents doing what agencies staff thirty people for.",
+    pics: [
+      { src: "/work/iterate-work.jpg", alt: "Iterate work page" },
+      { src: "/work/iterate-phone.jpg", alt: "Iterate home on a phone", tall: true },
+    ],
+    metrics: [
+      { n: "7", l: "client engagements" },
+      { n: "6 weeks", l: "ChargeZone pricing, 13,000 points" },
+      { n: "70%", l: "of Pickyourtrail pre-sales by copilot" },
+    ],
+    did: [
+      "AI search visibility, GEO and SEO for brands that want to be the answer ChatGPT gives.",
+      "Agents in production: dynamic pricing, an itinerary copilot, an occupancy router.",
+      "Brand, content and performance from one small senior team.",
+    ],
   },
   {
     name: "ID-ID",
     role: "Founder",
     years: "2026 to now",
     url: "https://id-id.app",
-    shot: "/work/idid.jpg",
-    what: "A free website, press kit and link in bio for DJs and artists, built in one screen.",
-    numbers: ["Part of Cats Can Dance"],
-    kind: "built",
+    urlLabel: "id-id.app",
+    tagline: "A free website, press kit and link in bio for musicians, built in one screen from their name.",
+    pics: [
+      { src: "/work/idid.jpg", alt: "ID-ID home page" },
+      { src: "/work/idid-phone.jpg", alt: "ID-ID on a phone", tall: true },
+    ],
+    metrics: [{ n: "1,686", l: "artists already have one" }],
+    did: ["Product, brand and build: type a name and the page fills itself from the artist's own links."],
   },
-  {
-    name: "SoleSearch",
-    role: "Co-founder and CEO",
-    years: "2022 to 2024",
-    url: "https://www.vice.com/en/article/india-genz-sneakerheads-sneaker-resellers-hype/",
-    what: "India's leading sneaker and streetwear marketplace, with SneakinOut, stores in Mumbai and Hyderabad and a 40-person team.",
-    numbers: ["$6M+ GMV", "350K+ community", "$795K raised", "30+ live events"],
-    kind: "built",
-  },
-  {
-    name: "Race to Raise",
-    role: "Maker",
-    years: "2026",
-    url: "https://paramminhas.com/race-to-raise",
-    shot: "/work/race-to-raise.jpg",
-    what: "A daily league table of India's youngest startups and their chance of raising the next round.",
-    numbers: ["Updates every day"],
-    kind: "built",
-  },
-  {
-    name: "Param Quest",
-    role: "Designer and developer",
-    years: "2025",
-    url: "https://paramminhas.com/play",
-    shot: "/work/paramquest.jpg",
-    what: "This site: 15 years of work told as a playable Pokemon-style RPG.",
-    numbers: ["10 zones", "9 gym battles"],
-    kind: "built",
-  },
+];
+
+export const MORE: { name: string; line: string; url: string; shot?: string }[] = [
+  { name: "Race to Raise", line: "A daily league table of India's youngest startups and their chance of raising next.", url: "/race-to-raise", shot: "/work/race-to-raise.jpg" },
+  { name: "Param Quest", line: "This site: 15 years of work as a playable Pokemon-style RPG.", url: "/play", shot: "/work/paramquest.jpg" },
 ];
 
 // Iterate engagements, as listed on hyperiterate.com/work (2025).

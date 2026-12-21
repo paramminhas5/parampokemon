@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { WorkPage, type WorkVariant } from "@/components/work/WorkPage";
+import { WorkPage } from "@/components/work/WorkPage";
+import { SERVICES, CLIENTS } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Work with Param Minhas: brand building, marketing, websites and fractional CMO",
@@ -14,8 +15,33 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ d?: string }> }) {
-  const { d } = await searchParams;
-  const v: WorkVariant = d === "b" || d === "c" ? d : "a";
-  return <WorkPage variant={v} />;
+export default function Page() {
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://paramminhas.com/work#service",
+    name: "Param Minhas: brand building, marketing, websites and fractional CMO",
+    url: "https://paramminhas.com/work",
+    founder: { "@id": "https://paramminhas.com/#person" },
+    provider: { "@id": "https://paramminhas.com/#person" },
+    areaServed: ["India", "Worldwide"],
+    address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Services",
+      itemListElement: SERVICES.map((x) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: x.name, description: x.line },
+      })),
+    },
+    knowsAbout: ["Brand building", "Fractional CMO", "Growth marketing", "Website design", "SEO", "Generative Engine Optimization", "Creative direction"],
+    review: undefined,
+    subjectOf: CLIENTS.map((c) => ({ "@type": "CreativeWork", name: `${c.name}: ${c.result}` })),
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <WorkPage />
+    </>
+  );
 }

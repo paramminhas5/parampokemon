@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { BUILT, CLIENTS, EARLIER, SERVICES } from "@/lib/work";
+import { CASES, CLIENTS, EARLIER, MORE, SERVICES, type Case } from "@/lib/work";
 import { PRESS_ARTICLES } from "@/lib/press";
 import { EnquiryForm } from "./EnquiryForm";
 import s from "./work.module.css";
 
-export type WorkVariant = "a" | "b" | "c";
+type WorkVariant = "a" | "b" | "c";
 
 const STATS = [
   ["15+", "years building"],
@@ -63,31 +63,87 @@ function Services() {
   );
 }
 
+function CaseBlock({ c, i }: { c: Case; i: number }) {
+  const [big, ...rest] = c.pics;
+  return (
+    <article className={s.case} id={`case-${i}`}>
+      <div className={s.caseHead}>
+        <span className={s.caseIndex}>{String(i + 1).padStart(2, "0")}</span>
+        <div>
+          <h3 className={s.caseName}>{c.name}</h3>
+          <div className={s.caseRole}>{c.role} · {c.years}</div>
+        </div>
+      </div>
+      <p className={s.caseTagline}>{c.tagline}</p>
+      <div className={rest.length === 1 ? s.caseDuo : undefined}>
+        <figure className={s.caseBig}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={big.src} alt={big.alt} loading={i === 0 ? "eager" : "lazy"} />
+          {big.credit && (
+            <figcaption>
+              Photo: {big.href ? <a href={big.href} target="_blank" rel="noopener">{big.credit}</a> : big.credit}
+            </figcaption>
+          )}
+        </figure>
+        {rest.length > 0 && (
+          <div className={rest.length === 1 ? s.duoSide : `${s.caseThumbs} ${rest.some((p) => p.tall) ? s.caseThumbsTall : ""}`}>
+            {rest.map((p) => (
+              <figure key={p.src} className={s.caseThumb}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.src} alt={p.alt} loading="lazy" />
+                {p.credit && (
+                  <figcaption>{p.href ? <a href={p.href} target="_blank" rel="noopener">{p.credit}</a> : p.credit}</figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className={s.metrics}>
+        {c.metrics.map((m) => (
+          <div key={m.l} className={s.metric}>
+            <div className={s.metricN}>{m.n}</div>
+            <div className={s.metricL}>{m.l}</div>
+          </div>
+        ))}
+      </div>
+      <ul className={s.did}>
+        {c.did.map((d) => (
+          <li key={d}>{d}</li>
+        ))}
+      </ul>
+      {c.press && c.press.length > 0 && (
+        <div className={s.casePress}>
+          <span className={s.casePressLabel}>Covered by</span>
+          {c.press.map((p) => (
+            <a key={p.url} href={p.url} target="_blank" rel="noopener" className={s.pressChip}>{p.outlet}</a>
+          ))}
+        </div>
+      )}
+      {c.url && (
+        <a href={c.url} target="_blank" rel="noopener" className={s.caseLink}>{c.urlLabel || c.url} ↗</a>
+      )}
+    </article>
+  );
+}
+
 function Built() {
   return (
     <section className={s.section} id="work">
-      <h2 className={s.h2}>Things I&apos;ve built</h2>
-      <div className={s.projects}>
-        {BUILT.map((p) => (
-          <a key={p.name} href={p.url} target="_blank" rel="noopener" className={s.project}>
-            {p.shot ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.shot} alt={`${p.name} website`} className={s.shot} loading="lazy" />
-            ) : (
-              <div className={s.shotText}>{p.name}</div>
-            )}
-            <div className={s.projectBody}>
-              <div className={s.projectTop}>
-                <span className={s.projectName}>{p.name}</span>
-                <span className={s.projectYears}>{p.years}</span>
-              </div>
-              <div className={s.projectRole}>{p.role}</div>
-              <p className={s.projectWhat}>{p.what}</p>
-              <div className={s.nums}>
-                {p.numbers.map((n) => (
-                  <span key={n} className={s.num}>{n}</span>
-                ))}
-              </div>
+      <h2 className={s.h2}>Selected work</h2>
+      <div className={s.cases}>
+        {CASES.map((c, i) => (
+          <CaseBlock key={c.name} c={c} i={i} />
+        ))}
+      </div>
+      <div className={s.moreGrid}>
+        {MORE.map((m) => (
+          <a key={m.name} href={m.url} className={s.moreItem}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {m.shot && <img src={m.shot} alt={`${m.name}`} loading="lazy" />}
+            <div className={s.moreBody}>
+              <div className={s.moreName}>{m.name}</div>
+              <div className={s.moreLine}>{m.line}</div>
             </div>
           </a>
         ))}
@@ -152,64 +208,32 @@ function Earlier() {
   );
 }
 
-function Enquire({ compact }: { compact?: boolean }) {
+export function WorkPage() {
   return (
-    <section className={`${s.section} ${s.enquire}`} id="enquire">
-      <h2 className={s.h2}>Start a project</h2>
-      <p className={s.enquireLead}>Tell me what you need. It comes straight to my inbox and I reply myself.</p>
-      <EnquiryForm compact={compact} />
-    </section>
-  );
-}
-
-export function WorkPage({ variant = "a" }: { variant?: WorkVariant }) {
-  const theme = variant === "a" ? s.dark : variant === "b" ? s.light : s.dark;
-  return (
-    <div className={`${s.page} ${theme} ${variant === "c" ? s.vc : ""}`}>
+    <div className={`${s.page} ${s.dark} ${s.vc}`}>
       <nav className={s.nav}>
         <Link href="/" className={s.navLink}>← Param Quest</Link>
-        <Link href="/about" className={s.navLink}>About</Link>
+        <a href="#work" className={s.navLink}>Work</a>
         <Link href="/press" className={s.navLink}>Press</Link>
         <a href="#enquire" className={s.navCta}>Hire me</a>
       </nav>
       <main className={s.main}>
-        {variant === "a" && (
-          <>
-            <Hero v="a" />
-            <Built />
-            <Clients />
-            <Services />
-            <Press />
-            <Earlier />
-            <Enquire />
-          </>
-        )}
-        {variant === "b" && (
-          <>
-            <Hero v="b" />
-            <Services />
-            <Clients />
-            <Built />
-            <Press />
-            <Earlier />
-            <Enquire />
-          </>
-        )}
-        {variant === "c" && (
-          <>
-            <div className={s.splitTop}>
-              <Hero v="c" />
-              <div className={s.splitForm} id="enquire">
-                <EnquiryForm compact source="work-top" />
-              </div>
-            </div>
-            <Services />
-            <Built />
-            <Clients />
-            <Press />
-            <Earlier />
-          </>
-        )}
+        <div className={s.splitTop}>
+          <Hero v="c" />
+          <div className={s.splitForm} id="enquire">
+            <EnquiryForm compact source="work-top" />
+          </div>
+        </div>
+        <Services />
+        <Built />
+        <Clients />
+        <Press />
+        <Earlier />
+        <section className={`${s.section} ${s.enquire}`}>
+          <h2 className={s.h2}>Start a project</h2>
+          <p className={s.enquireLead}>Tell me what you need. It comes straight to my inbox and I reply myself.</p>
+          <EnquiryForm source="work-bottom" />
+        </section>
       </main>
     </div>
   );
