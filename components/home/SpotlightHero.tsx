@@ -335,11 +335,21 @@ export function SpotlightHero() {
             PRESS START <span className="pq-blink">▶</span>
           </Link>
           <Link
-            href="/resume"
+            href="/work"
             className="pq-btn"
             style={{ fontSize: 13, padding: "16px 24px" }}
           >
-            READ CV
+            WORK WITH ME
+          </Link>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.9 }}
+          style={{ marginTop: 14, pointerEvents: "auto", fontSize: 13 }}
+        >
+          <Link href="/resume" style={{ color: "#9fb6d8", textDecoration: "underline", textUnderlineOffset: 3 }}>
+            Read my CV
           </Link>
         </motion.div>
       </motion.div>
