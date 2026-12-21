@@ -25,6 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: slug === "brand-builder" ? 0.95 : 0.9,
     })),
     {
+      url: `${baseUrl}/work`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/resume`,
       lastModified: now,
       changeFrequency: "monthly",
