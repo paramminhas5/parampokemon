@@ -130,3 +130,4 @@
 .duoSide .caseThumb { flex: 1; }
 .duoSide .caseThumb img { aspect-ratio: auto; height: 100%; }
 .caseDuo .caseBig img { object-position: left top; }
+.checkLink { display: inline-block; margin: 0 0 18px; font-size: 15px; font-weight: 700; color: var(--accent); text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
