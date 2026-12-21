@@ -31,7 +31,7 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export type Pic = { src: string; alt: string; credit?: string; href?: string; tall?: boolean; video?: boolean };
+export type Pic = { src: string; alt: string; credit?: string; href?: string; tall?: boolean; video?: boolean; loop?: string };
 export type Case = {
   name: string;
   role: string;
@@ -57,13 +57,13 @@ export const CASES: Case[] = [
     urlLabel: "Read the VICE feature",
     tagline: "Started as an Instagram page that pulled India's sneaker resellers into one place. Grew into the country's leading sneaker and streetwear marketplace, with stores, a festival and a brand people queued for.",
     pics: [
+      { src: "/work/sneakinout-loop.jpg", loop: "/work/sneakinout-loop.mp4", alt: "SneakinOut 2.0 by SoleSearch: stage, sneaker walls, DJs and the crowd", credit: "SneakinOut 2.0 film" },
       { src: "/work/solesearch-concept-store.jpg", alt: "SoleSearch concept store sneaker wall, Mumbai", credit: "Luxebook", href: "https://luxebook.in/solesearch-launches-concept-store-for-luxury-sneakers/" },
       { src: "/work/solesearch-sneakinout.jpg", alt: "SneakinOut 3.0 by SoleSearch and Swiggy SteppinOut, Bengaluru", credit: "SneakinOut", href: "https://geo-traveller.com/gear-up-for-sneakinout-3-0-indias-premier-sneaker-and-lifestyle-festival/" },
       { src: "/work/solesearch-site-promo.jpg", alt: "SoleSearch website launch film", credit: "Launch film", href: "https://www.youtube.com/watch?v=clyjgkVxWV0", video: true },
       { src: "/work/solesearch-khar-store.jpg", alt: "SoleSearch flagship store in Khar, Mumbai", credit: "Khar store", href: "https://www.indianretailer.com/article/fashion-beauty/startup/solesearch-gen-z-radar-flagship-store-launch-khar" },
       { src: "/work/solesearch-rapport-store.jpg", alt: "SoleSearch store inside Rapport, Hyderabad", credit: "Hyderabad", href: "https://www.imagesbof.in/rapport-x-solesearch-collaborative-store-in-hyderabad-brings-best-of-streetwear-footwear/" },
       { src: "/work/solesearch-sneaker-wall.jpg", alt: "SoleSearch sneaker wall at a live event", credit: "Storyboard18", href: "https://www.storyboard18.com/how-it-works/sneaker-culture-in-india-women-are-buying-as-many-sneakers-as-men-says-solesearchs-param-minhas-2518.htm" },
-      { src: "/work/solesearch-vice.jpg", alt: "India's Gen Z sneaker resellers, VICE feature", credit: "VICE", href: "https://www.vice.com/en/article/india-genz-sneakerheads-sneaker-resellers-hype/" },
     ],
     metrics: [
       { n: "$6M+", l: "GMV, 2022 to 2024" },

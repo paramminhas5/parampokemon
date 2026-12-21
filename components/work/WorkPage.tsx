@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LoopVideo from "./LoopVideo";
 import { CASES, EARLIER, MORE, SERVICES, type Case } from "@/lib/work";
 import { PRESS_ARTICLES } from "@/lib/press";
 import { EnquiryForm } from "./EnquiryForm";
@@ -112,11 +113,15 @@ export function CaseBlock({ c, i }: { c: Case; i: number }) {
       <p className={s.caseTagline}>{c.tagline}</p>
       <div className={rest.length === 1 ? s.caseDuo : undefined}>
         <figure className={s.caseBig}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={big.src} alt={big.alt} loading={i === 0 ? "eager" : "lazy"} />
+          {big.loop ? (
+            <LoopVideo className={s.caseLoop} src={big.loop} poster={big.src} label={big.alt} />
+          ) : (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img src={big.src} alt={big.alt} loading={i === 0 ? "eager" : "lazy"} />
+          )}
           {big.credit && (
             <figcaption>
-              {big.credit === "SlideShare" ? "Deck: " : "Photo: "}{big.href ? <a href={big.href} target="_blank" rel="noopener">{big.credit}</a> : big.credit}
+              {big.loop ? "" : big.credit === "SlideShare" ? "Deck: " : "Photo: "}{big.href ? <a href={big.href} target="_blank" rel="noopener">{big.credit}</a> : big.credit}
             </figcaption>
           )}
         </figure>

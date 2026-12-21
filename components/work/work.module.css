@@ -140,3 +140,4 @@
 .timeline li::before { content: ""; position: absolute; left: -22px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent2); }
 .tlYear { font-weight: 900; color: var(--accent2); min-width: 40px; font-variant-numeric: tabular-nums; }
 .tlText { color: var(--text); }
+.caseLoop { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
