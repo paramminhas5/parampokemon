@@ -2,10 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Press & Media — Param Minhas | VICE, CNBC-TV18, Storyboard18, Economic Times",
-  description: "Param Minhas press coverage and media features. Featured in VICE, CNBC-TV18, Storyboard18 (Forbes India), Economic Times, Open Magazine, The Established, Business of Fashion, Entrackr, and Indian Retailer. Coverage of SoleSearch, sneaker culture in India, and startup funding.",
+  title: "Press & Media — Param Minhas | Economic Times, VICE, CNBC-TV18, Storyboard18",
+  description: "Param Minhas press coverage and media features. Featured in The Economic Times (2026, on Fred again.. and Indian electronic music), VICE, CNBC-TV18, Storyboard18 (Forbes India), Open Magazine, The Established, Business of Fashion, Entrackr, and Indian Retailer. Coverage of Cats Can Dance, India's electronic music scene, SoleSearch, sneaker culture and startup funding.",
   keywords: [
-    "Param Minhas press", "Param Minhas media", "Param Minhas VICE",
+    "Param Minhas press", "Param Minhas media", "Param Minhas Economic Times", "Param Minhas Cats Can Dance", "Fred again India tour Cats Can Dance", "Param Minhas VICE",
     "Param Minhas CNBC", "SoleSearch press", "SoleSearch VICE",
     "sneaker culture India media", "Param Minhas interviews",
     "SoleSearch funding news", "India sneaker resellers",
@@ -28,6 +28,13 @@ export const metadata: Metadata = {
 
 
 const PRESS_ARTICLES = [
+  {
+    outlet: "The Economic Times",
+    title: "Fred again.. put Indian electronic music on the global stage",
+    url: "https://economictimes.indiatimes.com/industry/media/entertainment/fred-agains-india-tour-puts-indian-electronic-music-on-the-global-stage/articleshow/136890039.cms",
+    date: "2026-12-20",
+    description: "Param Minhas, cofounder of Cats Can Dance, on what Fred again..'s India tour means for the Indian artists who opened for him: \"What traditionally takes months of organic discovery can now happen over a single tour. The real test over the next three to six months will be whether that attention translates into international bookings, particularly on the European summer festival circuit.\"",
+  },
   {
     outlet: "VICE",
     title: "Inside the Secret Lives of India's Gen Z Sneaker Resellers",
@@ -165,7 +172,7 @@ export default function PressPage() {
         <header style={{ marginBottom: 40 }}>
           <h1 style={{ fontSize: 28, fontWeight: 700, margin: "0 0 12px" }}>Press & Media Coverage</h1>
           <p style={{ fontSize: 15, color: "#4a5a7a", margin: 0, lineHeight: 1.6 }}>
-            Param Minhas and his companies have been featured in major publications including VICE, CNBC-TV18, Storyboard18 (syndicated to Forbes India), Economic Times, Open Magazine, The Established, and Business of Fashion.
+            Latest: The Economic Times quoted Param on Fred again..&apos;s India tour and what it means for Indian electronic artists (20 December 2026). Param Minhas and his companies have also been featured in VICE, CNBC-TV18, Storyboard18 (syndicated to Forbes India), Economic Times, Open Magazine, The Established, and Business of Fashion.
           </p>
         </header>
 
