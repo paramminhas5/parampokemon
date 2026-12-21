@@ -70,6 +70,7 @@ export const CASES: Case[] = [
       { n: "30+", l: "live events" },
     ],
     did: [
+      "Built everything first myself: the brand, the website and marketplace, the content, the drops, the stores and the events. Then hired the team to run it.",
       "Grew it with community, drops and press instead of paid traffic: 60,000 registered users at a ₹15,000 average order.",
       "Created SneakinOut, a sneaker convention run for three seasons with Swiggy SteppinOut.",
       "Opened a concept store in Mumbai and a store with Rapport in Hyderabad.",
@@ -110,25 +111,61 @@ export const CASES: Case[] = [
     press: [{ outlet: "The Economic Times", url: "https://economictimes.indiatimes.com/industry/media/entertainment/fred-agains-india-tour-puts-indian-electronic-music-on-the-global-stage/articleshow/136890039.cms" }],
   },
   {
-    name: "Iterate",
-    role: "Founder and creative director",
-    years: "2026 to now",
-    url: "https://www.hyperiterate.com/work",
-    urlLabel: "Case studies on hyperiterate.com",
-    tagline: "An AI-native marketing studio: a five-person pod with AI agents doing what agencies staff thirty people for.",
+    name: "Octo and ALIA",
+    role: "Founding team, head of growth",
+    years: "2013 to 2017",
+    url: "https://www.slideshare.net/paramminhas",
+    urlLabel: "The original decks on SlideShare",
+    tagline: "AI agents before anyone called them that: my first WhatsApp chatbot in 2013, then an AI marketing platform that became Quartic.ai.",
     pics: [
-      { src: "/work/iterate-work.jpg", alt: "Iterate work page" },
-      { src: "/work/iterate-phone.jpg", alt: "Iterate home on a phone", tall: true },
+      { src: "/work/alia-company.jpg", alt: "ALIA deck: building AI agents for the future", credit: "SlideShare", href: "https://www.slideshare.net/slideshow/param-minhas-project-alia/71004863" },
+      { src: "/work/alia-product.jpg", alt: "ALIA, an AI agent for conversations inside WhatsApp, WeChat and Telegram", credit: "SlideShare", href: "https://www.slideshare.net/slideshow/param-minhas-project-alia/71004863" },
+      { src: "/work/octo-deck.jpg", alt: "Octo-matic, mobile marketing orchestration AI", credit: "SlideShare", href: "https://www.slideshare.net/slideshow/param-minhas-octo-marketing-deck/71004948" },
+      { src: "/work/octo-meet-joe.jpg", alt: "Meet Joe, the Octo seller platform sales deck", credit: "SlideShare", href: "https://www.slideshare.net/slideshow/param-minhas-sales-presentation/71004651" },
     ],
     metrics: [
-      { n: "7", l: "client engagements" },
-      { n: "6 weeks", l: "ChargeZone pricing, 13,000 points" },
-      { n: "70%", l: "of Pickyourtrail pre-sales by copilot" },
+      { n: "2013", l: "first WhatsApp chatbot, AHit" },
+      { n: "2016", l: "ALIA, an AI agent for chat apps" },
+      { n: "Acquired", l: "Octo became Quartic.ai" },
     ],
     did: [
-      "AI search visibility, GEO and SEO for brands that want to be the answer ChatGPT gives.",
-      "Agents in production: dynamic pricing, an itinerary copilot, an occupancy router.",
-      "Brand, content and performance from one small senior team.",
+      "Built AHit, a chatbot on WhatsApp, in 2013, years before bots were a product category.",
+      "Wrote and designed ALIA, an AI agent for natural conversations inside WhatsApp, WeChat and Telegram, and the Octo decks that pitched AI-driven marketing.",
+      "Built Octo's marketing from scratch and rebuilt its product dashboard with the engineers. Octo was acquired and rebuilt as Quartic.ai.",
+      "Came back to Quartic.ai as director of product marketing (2020 to 2022): brand, website, collateral and press for an enterprise AI company.",
+    ],
+  },
+  {
+    name: "Hab Housing",
+    role: "Founder",
+    years: "2012 to 2015",
+    tagline: "Branded budget stays in India before OYO made the category famous. Built from a sole founder to a 16-person team, without outside money.",
+    pics: [],
+    metrics: [
+      { n: "$120K+", l: "revenue, bootstrapped" },
+      { n: "16", l: "people at peak" },
+      { n: "2012", l: "launched, a year before OYO" },
+    ],
+    did: [
+      "Named, branded and launched it, then ran sales, operations and the team.",
+      "Proved the branded budget-stay model that OYO later scaled across the country.",
+    ],
+  },
+  {
+    name: "Investopad and Good Capital",
+    role: "Partner, technology and marketing",
+    years: "2017 to 2020",
+    url: "https://www.crunchbase.com/organization/investo-pad",
+    urlLabel: "Investopad on Crunchbase",
+    tagline: "Ran technology and marketing as Investopad grew from a family office into Good Capital's first fund.",
+    pics: [],
+    metrics: [
+      { n: "Meesho", l: "in the portfolio" },
+      { n: "Fund I", l: "Good Capital" },
+    ],
+    did: [
+      "Technology and marketing across Investopad's investing and coworking work.",
+      "Sourcing, diligence and founder support for portfolio companies including Meesho, Entri and Simsim.",
     ],
   },
   {
@@ -148,6 +185,7 @@ export const CASES: Case[] = [
 ];
 
 export const MORE: { name: string; line: string; url: string; shot?: string }[] = [
+  { name: "Iterate", line: "My small marketing studio: brand, content and AI search for a few clients.", url: "https://www.hyperiterate.com/work", shot: "/work/iterate-work.jpg" },
   { name: "Race to Raise", line: "A daily league table of India's youngest startups and their chance of raising next.", url: "/race-to-raise", shot: "/work/race-to-raise.jpg" },
   { name: "Param Quest", line: "This site: 15 years of work as a playable Pokemon-style RPG.", url: "/play", shot: "/work/paramquest.jpg" },
 ];
@@ -166,9 +204,5 @@ export const CLIENTS: { name: string; field: string; result: string }[] = [
 // Earlier roles, from the resume.
 export const EARLIER: { name: string; role: string; years: string; line: string }[] = [
   { name: "Fere.ai", role: "CMO", years: "2025", line: "Built growth and marketing from scratch for an AI agent platform." },
-  { name: "Quartic.ai", role: "Director of Product Marketing", years: "2020 to 2022", line: "Brand, website, collateral and press for an enterprise AI company." },
-  { name: "Good Capital", role: "Partner, Growth and Technology", years: "2017 to 2020", line: "Sourcing and founder support across a portfolio including Meesho." },
-  { name: "Octo", role: "Founding team, head of growth", years: "2016 to 2017", line: "AI marketing platform, acquired and rebuilt as Quartic.ai." },
-  { name: "Hab Housing", role: "Founder", years: "2012 to 2015", line: "Branded budget stays, 16 people across three cities, bootstrapped." },
   { name: "GetRightPrice", role: "Founding team", years: "2011 to 2012", line: "India's first price-comparison engine for electronics." },
 ];

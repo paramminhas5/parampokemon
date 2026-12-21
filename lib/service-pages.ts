@@ -35,8 +35,8 @@ export const SERVICE_PAGES: ServicePage[] = [
       { name: "The numbers", line: "One weekly view of what's working: traffic, leads, sales and cost per customer." },
       { name: "The brand", line: "A clear story and look that make every channel cheaper, from search to sales decks." },
     ],
-    cases: ["SoleSearch", "Iterate", "Cats Can Dance"],
-    clients: true,
+    cases: ["SoleSearch", "Cats Can Dance", "Octo and ALIA"],
+    clients: false,
     faqs: [
       {
         q: "What does a fractional CMO do?",
@@ -48,7 +48,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: "What has Param Minhas done as a marketing leader?",
-        a: "He was CEO of SoleSearch, India's leading sneaker and streetwear marketplace ($6M+ GMV, 350K+ community), CMO at the AI agent platform Fere.ai, director of product marketing at Quartic.ai and head of growth at Octo. He co-founded Cats Can Dance and runs the marketing studio Iterate.",
+        a: "He was CEO of SoleSearch, India's leading sneaker and streetwear marketplace ($6M+ GMV, 350K+ community), CMO at the AI agent platform Fere.ai, director of product marketing at Quartic.ai and head of growth at Octo. He founded Hab Housing, built AI chatbots from 2013, and co-founded Cats Can Dance.",
       },
       {
         q: "Do you work with companies outside India?",
@@ -75,7 +75,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { name: "Story and voice", line: "The few lines your team, your site and your investors all repeat." },
       { name: "The first 1,000 fans", line: "Community, drops, events and press: the playbook that grew SoleSearch without paid traffic." },
     ],
-    cases: ["SoleSearch", "Cats Can Dance", "ID-ID"],
+    cases: ["SoleSearch", "Hab Housing", "Cats Can Dance"],
     clients: false,
     faqs: [
       {
@@ -84,11 +84,11 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: "Which brands has Param Minhas built?",
-        a: "SoleSearch (sneakers and streetwear, $6M+ GMV, 350K+ community), Cats Can Dance (independent and electronic music), ID-ID (free websites for musicians) and Iterate (a marketing studio). Earlier he founded Hab Housing.",
+        a: "SoleSearch (sneakers and streetwear, $6M+ GMV, 350K+ community), Cats Can Dance (independent and electronic music), ID-ID (free websites for musicians) and Hab Housing, a branded budget-stay brand from before OYO.",
       },
       {
         q: "Do you only work with culture and music brands?",
-        a: "No. Culture is where I've done the most visible work, but the same method applies to consumer, travel, mobility and B2B brands. Iterate's clients include ChargeZone, Noida International Airport and Rajasthan Tourism.",
+        a: "No. Culture is where I've done the most visible work, but the same method applies to consumer, hospitality, AI and B2B brands. I've built Hab Housing in hospitality and marketed Octo and Quartic.ai in enterprise AI.",
       },
       {
         q: "How long does it take?",
@@ -111,7 +111,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { name: "Enquiries", line: "Forms, WhatsApp and booking that go straight to you, with every lead counted." },
       { name: "Share cards", line: "Every link looks right on WhatsApp, LinkedIn and X." },
     ],
-    cases: ["Cats Can Dance", "ID-ID", "Iterate"],
+    cases: ["Cats Can Dance", "SoleSearch", "ID-ID"],
     clients: false,
     faqs: [
       {
@@ -139,7 +139,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     h1: "Marketing that compounds instead of renting attention",
     kicker: "Marketing and growth · GTM · SEO and AI search",
     description:
-      "Marketing and growth for startups by Param Minhas: go-to-market, SEO and AI search visibility, content, partnerships and performance where it pays back. SoleSearch, Cats Can Dance, Iterate clients ChargeZone and Pickyourtrail.",
+      "Marketing and growth for startups by Param Minhas: go-to-market, SEO and AI search visibility, content, partnerships and performance where it pays back. SoleSearch ($6M+ GMV, 250K monthly sessions), Cats Can Dance, Hab Housing.",
     lead: `${WHO} I grow brands by being where people already are and building pages that keep bringing them in. That's how SoleSearch reached 250K monthly sessions with almost no paid traffic.`,
     what: [
       { name: "Go-to-market", line: "Who to reach first, with what message, on which channel, and what it should cost." },
@@ -147,8 +147,8 @@ export const SERVICE_PAGES: ServicePage[] = [
       { name: "Content and community", line: "Social, events, partnerships and press that people actually share." },
       { name: "Paid, where it pays back", line: "Performance campaigns with tracking set up before the first rupee is spent." },
     ],
-    cases: ["SoleSearch", "Iterate", "Cats Can Dance"],
-    clients: true,
+    cases: ["SoleSearch", "Cats Can Dance", "Octo and ALIA"],
+    clients: false,
     faqs: [
       {
         q: "What kind of companies do you help with marketing?",
@@ -160,7 +160,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: "What results has this produced?",
-        a: "SoleSearch reached $6M+ in sales, a 350K+ community and 250K monthly sessions. Iterate shipped dynamic pricing across 13,000 ChargeZone points in six weeks and an itinerary copilot handling 70% of Pickyourtrail pre-sales.",
+        a: "SoleSearch reached $6M+ in sales, a 350K+ community and 250K monthly sessions. Hab Housing grew to $120K+ in revenue with no outside money, and Cats Can Dance now has 1,160 artist pages built to rank.",
       },
     ],
   },
