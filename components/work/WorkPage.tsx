@@ -21,8 +21,8 @@ function Hero({ v }: { v: WorkVariant }) {
         {v === "c" ? "Tell me what you're building." : "Brands, marketing and websites that get chosen."}
       </h1>
       <p className={s.lead}>
-        I&apos;ve spent 15 years building brands from zero: SoleSearch to $6M+ in sales, Cats Can Dance, and Iterate,
-        an AI-native marketing studio. I take on a few brand, marketing, website and fractional CMO projects at a time.
+        I co-founded Cats Can Dance, the platform for India&apos;s independent music scene, and I&apos;ve spent 15 years building brands from zero,
+        including SoleSearch ($6M+ in sales) and the studio Iterate. Alongside CCD I take on a few brand, marketing, website and fractional CMO projects at a time.
       </p>
       {v !== "c" && (
         <div className={s.heroCtas}>
