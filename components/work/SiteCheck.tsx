@@ -14,6 +14,8 @@ const ERRORS: Record<string, string> = {
   unreachable: "We couldn't reach that site. Check the address and try again.",
   slow_down: "That's a lot of checks. Give it a few minutes.",
   no_url: "Type your website address first.",
+  blocked: "This site blocks automated visitors, so we can't read it fairly. Big shops often do. No score is better than a wrong one.",
+  empty: "The site sent back an empty page, so there's nothing to score.",
 };
 
 function verdict(n: number) {
