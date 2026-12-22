@@ -6,9 +6,9 @@ import { EnquiryForm } from "./EnquiryForm";
 import w from "./work.module.css";
 import s from "./check.module.css";
 
-const STEPS = ["Opening your page", "Reading what Google shows", "Checking your share card", "Checking your email and domain records", "Writing your fixes"];
-const GROUPS = ["First look", "Google", "Sharing", "Getting in touch", "Trust"] as const;
-const COMPARE = ["speed", "words", "title", "desc", "og", "ld", "contact", "mail"];
+const STEPS = ["Opening your page", "Reading what Google shows", "Reading what AI assistants see", "Opening the other pages in your menu", "Checking your share card", "Checking your email and domain records", "Writing your fixes"];
+const GROUPS = ["First look", "Google", "AI answers", "Sharing", "Getting in touch", "Trust"] as const;
+const COMPARE = ["speed", "title", "desc", "pages", "aibots", "aitext", "brand", "og", "ld", "contact", "mail"];
 const ERRORS: Record<string, string> = {
   bad_url: "That doesn't look like a public website address.",
   timeout: "The site took too long to answer. Try again in a minute.",
@@ -106,7 +106,7 @@ export function SiteCheck({ initialUrl = "" }: { initialUrl?: string }) {
     setErr("");
     setReport(null);
     setStep(0);
-    const timer = setInterval(() => setStep((x) => Math.min(x + 1, STEPS.length - 1)), 1400);
+    const timer = setInterval(() => setStep((x) => Math.min(x + 1, STEPS.length - 1)), 1100);
     try {
       const res = await fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: target }) });
       const data = await res.json().catch(() => ({}));
@@ -161,7 +161,7 @@ export function SiteCheck({ initialUrl = "" }: { initialUrl?: string }) {
           <div className={w.kicker}>Free site check · 20 seconds</div>
           <h1 className={w.h1}>How does your site look to a customer?</h1>
           <p className={w.lead}>
-            Paste your website. You&apos;ll see what a customer sees on Google, on your page, on WhatsApp and in their inbox, with the fixes written for you.
+            Paste your website. You&apos;ll see what a customer sees on Google, on ChatGPT, across your pages, on WhatsApp and in their inbox, with the fixes written for you.
           </p>
           <form
             className={s.bar}
@@ -208,6 +208,12 @@ export function SiteCheck({ initialUrl = "" }: { initialUrl?: string }) {
               <div>
                 <div className={s.host}>{report.host}</div>
                 <p className={s.verdict}>{verdict(report.score)}</p>
+                {report.rank && report.rank.sites >= 10 && report.rank.betterThan !== null && (
+                  <>
+                    <p className={s.rankLine}>{report.rank.betterThan >= 100 ? `Top of the ${report.rank.sites} sites checked so far` : `Better than ${report.rank.betterThan}% of the ${report.rank.sites} sites checked so far`}</p>
+                    <div className={s.rankBar} aria-hidden><span style={{ width: `${Math.max(report.rank.betterThan, 3)}%` }} /></div>
+                  </>
+                )}
                 <button type="button" className={s.share} onClick={share}>
                   {copied ? "Link copied" : "Share this result"}
                 </button>
@@ -218,7 +224,7 @@ export function SiteCheck({ initialUrl = "" }: { initialUrl?: string }) {
               <div className={s.chips}>
                 <span className={s.chip}>Online since {report.trust.since.slice(0, 4)}</span>
                 {report.trust.domainExpires && <span className={s.chip}>Domain renews {report.trust.domainExpires.slice(0, 4)}</span>}
-                <span className={s.chip}>{report.trust.mail.spf && report.trust.mail.dmarc ? "Email set up to reach inboxes" : "Email may land in spam"}</span>
+                <span className={s.chip}>{report.checks.find((c) => c.id === "mail")?.status === "pass" ? "Email set up to reach inboxes" : "Email may land in spam"}</span>
               </div>
             )}
 
@@ -256,7 +262,42 @@ export function SiteCheck({ initialUrl = "" }: { initialUrl?: string }) {
                   <StoryNote ids={["og"]} report={report} />
                 </li>
                 <li className={s.storyStep}>
-                  <div className={s.storyHead}><span className={s.storyN}>4</span>They try to reach you, and you write back</div>
+                  <div className={s.storyHead}><span className={s.storyN}>4</span>They ask ChatGPT about you</div>
+                  <div className={s.aiBox}>
+                    <div className={s.aiTop}><span>What an AI assistant reads</span><span>{report.ai.words.toLocaleString("en-IN")} words</span></div>
+                    {report.ai.excerpt ? <div className={s.aiText}>{report.ai.excerpt}</div> : <div className={s.aiEmpty}>Nothing. Your words only appear after JavaScript runs.</div>}
+                  </div>
+                  <div className={s.bots}>
+                    {report.ai.bots.map((b) => (
+                      <span key={b.name} className={s.bot}>
+                        <span className={`${s.dot} ${s[b.allowed === false ? "fail" : b.allowed === null ? "warn" : "pass"]}`} />
+                        {b.name} {b.allowed === false ? "blocked" : b.allowed === null ? "unknown" : "allowed"}
+                      </span>
+                    ))}
+                  </div>
+                  <StoryNote ids={["aitext", "brand"]} report={report} all />
+                  {report.checks.some((c) => c.id === "aibots" && c.status !== "pass" && c.weight > 0) && <StoryNote ids={["aibots"]} report={report} />}
+                </li>
+                <li className={s.storyStep}>
+                  <div className={s.storyHead}><span className={s.storyN}>5</span>They look around your site</div>
+                  {report.pages.length > 0 ? (
+                    <div className={s.pagesList}>
+                      {report.pages.map((p) => {
+                        const st: Status = p.status === null ? "warn" : !p.status || p.status >= 400 ? "fail" : !p.title ? "warn" : "pass";
+                        return (
+                          <div key={p.path} className={s.pageRow}>
+                            <span className={`${s.dot} ${s[st]}`} />
+                            <span className={s.pagePath}>{p.path}</span>
+                            <span className={s.pageTitle}>{p.status === null ? "Turned our checker away" : !p.status || p.status >= 400 ? `Doesn't open${p.status ? ` (${p.status})` : ""}` : p.title || "No title"}</span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                  <StoryNote ids={["pages"]} report={report} all />
+                </li>
+                <li className={s.storyStep}>
+                  <div className={s.storyHead}><span className={s.storyN}>6</span>They try to reach you, and you write back</div>
                   <StoryNote ids={["contact", "mail"]} report={report} all />
                 </li>
               </ol>
@@ -377,10 +418,11 @@ export function SiteCheck({ initialUrl = "" }: { initialUrl?: string }) {
             <div className={s.groups}>
               {[
                 ["First look", "Speed, phones, and whether your words are readable without JavaScript."],
-                ["Google", "Your title and description on Google, structured data, sitemap and indexing."],
+                ["Google", "Your title and description on Google, structured data, sitemap, indexing, and up to five more pages from your menu."],
+                ["AI answers", "What ChatGPT, Perplexity and Google's AI read on your page, whether they're let in, and whether they know you as a brand."],
                 ["Sharing", "The card people see when your link is sent on WhatsApp, LinkedIn or X."],
                 ["Getting in touch", "Whether a customer can actually reach you, and whether you measure it."],
-                ["Trust", "Whether your emails reach inboxes, and whether your domain or certificate is about to expire."],
+                ["Trust", "Whether your emails reach inboxes (SPF, DKIM, DMARC), and whether your domain or certificate is about to expire."],
               ].map(([g, d]) => (
                 <div key={g} className={s.group}>
                   <div className={s.groupName}>{g}</div>
@@ -389,7 +431,7 @@ export function SiteCheck({ initialUrl = "" }: { initialUrl?: string }) {
               ))}
             </div>
             <p className={s.note}>
-              Built by Param Minhas. Nothing is stored unless you send a message. <Link href="/work">See my work</Link>
+              Built by Param Minhas. We keep only the site address and its score, so results can be ranked. Nothing about you is stored unless you send a message. <Link href="/work">See my work</Link>
             </p>
           </section>
         )}
