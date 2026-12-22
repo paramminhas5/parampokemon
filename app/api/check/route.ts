@@ -3,6 +3,8 @@ import { checkSite } from "@/lib/sitecheck";
 
 export const runtime = "nodejs";
 export const maxDuration = 20;
+// Run next to Indian sites so "responds quickly" is measured from India, not the US.
+export const preferredRegion = "bom1";
 
 const hits = new Map<string, number[]>();
 
@@ -21,7 +23,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, report });
   } catch (e) {
     const m = (e as Error).message || "";
-    const error = m === "bad_url" ? "bad_url" : m.startsWith("status_") ? m : /abort|timeout/i.test(m) ? "timeout" : "unreachable";
+    const error = m === "bad_url" || m === "blocked" || m === "empty" ? m : m.startsWith("status_") ? m : /abort|timeout/i.test(m) ? "timeout" : "unreachable";
     return NextResponse.json({ ok: false, error }, { status: 200 });
   }
 }
