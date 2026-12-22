@@ -24,7 +24,7 @@ const BROWSER_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 
 const MAX_BYTES = 3_000_000;
 
 // Bot walls and challenge pages. Scoring one of these would grade the wall, not the site.
-const BLOCKED = /<title>\s*(just a moment|attention required|access denied|request rejected|pardon our interruption|are you a robot)|cf-chl-|challenge-platform|_incapsula_resource|px-captcha|captcha-delivery\.com|datadome|perimeterx/i;
+const BLOCKED = /<title>\s*(just a moment|attention required|access denied|request rejected|pardon our interruption|are you a robot)|cf-chl-|challenge-platform|_incapsula_resource|px-captcha|captcha-delivery\.com|datadome|perimeterx|validatecaptcha|opfcaptcha|robot check|verify you are (a )?human|are you a human/i;
 function looksBlocked(status: number, body: string) {
   if (status === 403 || status === 429 || status === 503) return true;
   // AWS WAF and similar answer 202 with a tiny script page that only a real browser can solve.
