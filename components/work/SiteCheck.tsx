@@ -6,8 +6,9 @@ import { EnquiryForm } from "./EnquiryForm";
 import w from "./work.module.css";
 import s from "./check.module.css";
 
-const STEPS = ["Opening your page", "Reading what Google shows", "Checking your share card", "Looking for a way to reach you"];
-const GROUPS = ["First look", "Google", "Sharing", "Getting in touch"] as const;
+const STEPS = ["Opening your page", "Reading what Google shows", "Checking your share card", "Checking your email and domain records", "Writing your fixes"];
+const GROUPS = ["First look", "Google", "Sharing", "Getting in touch", "Trust"] as const;
+const COMPARE = ["speed", "words", "title", "desc", "og", "ld", "contact", "mail"];
 const ERRORS: Record<string, string> = {
   bad_url: "That doesn't look like a public website address.",
   timeout: "The site took too long to answer. Try again in a minute.",
@@ -27,6 +28,38 @@ function verdict(n: number) {
 
 const rank: Record<Status, number> = { fail: 0, warn: 1, pass: 2 };
 
+function StoryNote({ ids, report, all }: { ids: string[]; report: Report; all?: boolean }) {
+  const list = ids.map((id) => report.checks.find((c) => c.id === id)).filter((c): c is Check => !!c && c.weight > 0);
+  const show = all ? list : list.filter((c) => c.status !== "pass");
+  if (!show.length) return <div className={s.storyOk}>Looks right here.</div>;
+  return (
+    <div className={s.storyNotes}>
+      {show.map((c) => (
+        <div key={c.id} className={s.storyNote}>
+          <span className={`${s.dot} ${s[c.status]}`} />
+          <span><b>{c.label}.</b> {c.detail}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function vsLine(a: Report, b: Report) {
+  const r: Record<Status, number> = { fail: 0, warn: 1, pass: 2 };
+  let ahead = 0;
+  let behind = 0;
+  for (const id of COMPARE) {
+    const x = a.checks.find((c) => c.id === id);
+    const y = b.checks.find((c) => c.id === id);
+    if (!x || !y) continue;
+    if (r[x.status] > r[y.status]) ahead++;
+    if (r[x.status] < r[y.status]) behind++;
+  }
+  if (!ahead && !behind) return `Level on all ${COMPARE.length}. The fixes above are how you pull ahead.`;
+  return `You're ahead on ${ahead} and behind on ${behind}.${behind ? " Fix those first and you overtake them." : ""}`;
+}
+
+
 export function SiteCheck({ initialUrl = "" }: { initialUrl?: string }) {
   const [url, setUrl] = useState(initialUrl);
   const [state, setState] = useState<"idle" | "running" | "done" | "error">("idle");
@@ -34,6 +67,36 @@ export function SiteCheck({ initialUrl = "" }: { initialUrl?: string }) {
   const [report, setReport] = useState<Report | null>(null);
   const [err, setErr] = useState("");
   const [copied, setCopied] = useState(false);
+  const [tagsCopied, setTagsCopied] = useState(false);
+  const [rival, setRival] = useState("");
+  const [rivalState, setRivalState] = useState<"idle" | "running" | "done" | "error">("idle");
+  const [rivalReport, setRivalReport] = useState<Report | null>(null);
+  const [rivalErr, setRivalErr] = useState("");
+
+  async function runRival() {
+    if (!rival.trim()) return;
+    setRivalState("running");
+    setRivalErr("");
+    try {
+      const res = await fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: rival }) });
+      const data = await res.json().catch(() => ({}));
+      if (!data.ok) throw new Error(data.error || "unreachable");
+      setRivalReport(data.report);
+      setRivalState("done");
+    } catch (e) {
+      const m = (e as Error).message;
+      setRivalErr(ERRORS[m] || ERRORS.unreachable);
+      setRivalState("error");
+    }
+  }
+
+  async function copyTags(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setTagsCopied(true);
+      setTimeout(() => setTagsCopied(false), 1800);
+    } catch {}
+  }
   const resultRef = useRef<HTMLDivElement>(null);
   const ran = useRef(false);
 
@@ -98,7 +161,7 @@ export function SiteCheck({ initialUrl = "" }: { initialUrl?: string }) {
           <div className={w.kicker}>Free site check · 20 seconds</div>
           <h1 className={w.h1}>How does your site look to a customer?</h1>
           <p className={w.lead}>
-            Paste your website. You&apos;ll see what Google, WhatsApp and a first-time visitor see, and the fixes that bring in more enquiries.
+            Paste your website. You&apos;ll see what a customer sees on Google, on your page, on WhatsApp and in their inbox, with the fixes written for you.
           </p>
           <form
             className={s.bar}
@@ -151,32 +214,69 @@ export function SiteCheck({ initialUrl = "" }: { initialUrl?: string }) {
               </div>
             </section>
 
-            <section className={s.previews}>
-              <div>
-                <div className={s.pLabel}>On Google</div>
+            {report.trust.since && (
+              <div className={s.chips}>
+                <span className={s.chip}>Online since {report.trust.since.slice(0, 4)}</span>
+                {report.trust.domainExpires && <span className={s.chip}>Domain renews {report.trust.domainExpires.slice(0, 4)}</span>}
+                <span className={s.chip}>{report.trust.mail.spf && report.trust.mail.dmarc ? "Email set up to reach inboxes" : "Email may land in spam"}</span>
+              </div>
+            )}
+
+            <section className={w.section}>
+              <h2 className={w.h2}>Through a customer&apos;s eyes</h2>
+              <ol className={s.story}>
+                <li className={s.storyStep}>
+                  <div className={s.storyHead}><span className={s.storyN}>1</span>They search for you on Google</div>
+                  <div className={s.google}>
+                    <div className={s.gUrl}>{report.snippet.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</div>
+                    <div className={s.gTitle}>{report.snippet.title}</div>
+                    <div className={s.gDesc}>{report.snippet.description || <span className={s.gMissing}>No description. Google picks a random line from your page.</span>}</div>
+                  </div>
+                  <StoryNote ids={["title", "desc"]} report={report} />
+                </li>
+                <li className={s.storyStep}>
+                  <div className={s.storyHead}><span className={s.storyN}>2</span>They tap and land on your page</div>
+                  <StoryNote ids={["speed", "mobile", "words"]} report={report} all />
+                </li>
+                <li className={s.storyStep}>
+                  <div className={s.storyHead}><span className={s.storyN}>3</span>They send your link on WhatsApp</div>
+                  <div className={s.wa}>
+                    {report.share.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={report.share.image} alt="" className={s.waImg} referrerPolicy="no-referrer" />
+                    ) : (
+                      <div className={s.waNoImg}>No picture</div>
+                    )}
+                    <div className={s.waBody}>
+                      <div className={s.waTitle}>{report.share.title}</div>
+                      <div className={s.waDesc}>{report.share.description}</div>
+                      <div className={s.waHost}>{report.host}</div>
+                    </div>
+                  </div>
+                  <StoryNote ids={["og"]} report={report} />
+                </li>
+                <li className={s.storyStep}>
+                  <div className={s.storyHead}><span className={s.storyN}>4</span>They try to reach you, and you write back</div>
+                  <StoryNote ids={["contact", "mail"]} report={report} all />
+                </li>
+              </ol>
+            </section>
+
+            {report.suggest && (
+              <section className={w.section}>
+                <h2 className={w.h2}>We wrote the fix for you</h2>
+                <p className={s.sub}>Drawn from your own page. Paste it into your site&apos;s head, or send it to whoever runs your site.</p>
                 <div className={s.google}>
                   <div className={s.gUrl}>{report.snippet.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</div>
-                  <div className={s.gTitle}>{report.snippet.title}</div>
-                  <div className={s.gDesc}>{report.snippet.description || <span className={s.gMissing}>No description. Google picks a random line from your page.</span>}</div>
+                  <div className={s.gTitle}>{report.suggest.title}</div>
+                  <div className={s.gDesc}>{report.suggest.description}</div>
                 </div>
-              </div>
-              <div>
-                <div className={s.pLabel}>Shared on WhatsApp</div>
-                <div className={s.wa}>
-                  {report.share.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={report.share.image} alt="" className={s.waImg} referrerPolicy="no-referrer" />
-                  ) : (
-                    <div className={s.waNoImg}>No picture</div>
-                  )}
-                  <div className={s.waBody}>
-                    <div className={s.waTitle}>{report.share.title}</div>
-                    <div className={s.waDesc}>{report.share.description}</div>
-                    <div className={s.waHost}>{report.host}</div>
-                  </div>
-                </div>
-              </div>
-            </section>
+                <pre className={s.code}>{report.suggest.tags}</pre>
+                <button type="button" className={s.copyBtn} onClick={() => copyTags(report.suggest!.tags)}>
+                  {tagsCopied ? "Copied" : "Copy the code"}
+                </button>
+              </section>
+            )}
 
             {fixes.length > 0 && (
               <section className={w.section}>
@@ -195,6 +295,38 @@ export function SiteCheck({ initialUrl = "" }: { initialUrl?: string }) {
                 </ol>
               </section>
             )}
+
+            <section className={w.section}>
+              <h2 className={w.h2}>How do you compare?</h2>
+              <p className={s.sub}>Put in a competitor and see both sites side by side.</p>
+              <form className={s.bar} onSubmit={(e) => { e.preventDefault(); runRival(); }}>
+                <input className={s.url} value={rival} onChange={(e) => setRival(e.target.value)} placeholder="competitor.com" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} aria-label="Competitor website" />
+                <button className={s.go} disabled={rivalState === "running"}>{rivalState === "running" ? "Checking" : "Compare"}</button>
+              </form>
+              {rivalState === "error" && <p className={s.err}>{rivalErr}</p>}
+              {rivalReport && (
+                <div className={s.vs}>
+                  <div className={s.vsHead}>
+                    <span />
+                    <span className={s.vsName}>{report.host}<b>{report.score}</b></span>
+                    <span className={s.vsName}>{rivalReport.host}<b>{rivalReport.score}</b></span>
+                  </div>
+                  {COMPARE.map((id) => {
+                    const a = report.checks.find((c) => c.id === id);
+                    const b = rivalReport.checks.find((c) => c.id === id);
+                    if (!a || !b) return null;
+                    return (
+                      <div key={id} className={s.vsRow}>
+                        <span className={s.vsLabel}>{a.label}</span>
+                        <span className={`${s.dot} ${s[a.status]}`} aria-label={a.status} />
+                        <span className={`${s.dot} ${s[b.status]}`} aria-label={b.status} />
+                      </div>
+                    );
+                  })}
+                  <p className={s.sub}>{vsLine(report, rivalReport)}</p>
+                </div>
+              )}
+            </section>
 
             <section className={w.section}>
               <h2 className={w.h2}>Everything we checked</h2>
@@ -248,6 +380,7 @@ export function SiteCheck({ initialUrl = "" }: { initialUrl?: string }) {
                 ["Google", "Your title and description on Google, structured data, sitemap and indexing."],
                 ["Sharing", "The card people see when your link is sent on WhatsApp, LinkedIn or X."],
                 ["Getting in touch", "Whether a customer can actually reach you, and whether you measure it."],
+                ["Trust", "Whether your emails reach inboxes, and whether your domain or certificate is about to expire."],
               ].map(([g, d]) => (
                 <div key={g} className={s.group}>
                   <div className={s.groupName}>{g}</div>

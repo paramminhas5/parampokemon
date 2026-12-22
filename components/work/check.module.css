@@ -66,3 +66,27 @@
   .previews { grid-template-columns: 1fr 1fr; }
   .groups { grid-template-columns: 1fr 1fr; }
 }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.chip { font-size: 12.5px; font-weight: 700; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.sub { font-size: 14px; color: var(--muted); line-height: 1.45; margin: -4px 0 12px; }
+.story { list-style: none; padding: 0 0 0 16px; margin: 0; border-left: 2px solid var(--line); display: grid; gap: 22px; }
+.storyStep { position: relative; display: grid; gap: 10px; }
+.storyHead { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; margin-left: -29px; }
+.storyN { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--onAccent); display: grid; place-items: center; font-size: 13px; font-weight: 900; flex: none; }
+.storyNotes { display: grid; gap: 6px; }
+.storyNote { display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; }
+.storyNote b { color: var(--text); }
+.storyNote .dot { margin-top: 4px; width: 10px; height: 10px; }
+.storyOk { font-size: 14px; color: #4ade80; font-weight: 700; }
+.code { margin: 10px 0 0; padding: 12px; background: #050a14; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; line-height: 1.5; color: #cde3ff; white-space: pre-wrap; word-break: break-all; }
+.copyBtn { margin-top: 10px; font: inherit; font-weight: 800; font-size: 14px; padding: 11px 16px; border: 0; border-radius: 8px; background: var(--accent); color: var(--onAccent); cursor: pointer; }
+.vs { margin-top: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.vsHead, .vsRow { display: grid; grid-template-columns: 1fr 84px 84px; align-items: center; gap: 6px; }
+.vsHead { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.vsName { font-size: 12px; color: var(--muted); text-align: center; word-break: break-all; display: grid; gap: 2px; }
+.vsName b { font-size: 22px; color: var(--text); }
+.vsRow { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.vsRow .dot { justify-self: center; margin: 0; }
+.vsLabel { font-size: 14px; }
+.vs .sub { margin: 10px 0 0; }

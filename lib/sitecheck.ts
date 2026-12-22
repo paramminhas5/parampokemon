@@ -2,10 +2,11 @@
 // robots.txt and sitemap, read the HTML, score what a customer and Google see first.
 import { lookup } from "node:dns/promises";
 import net from "node:net";
+import tls from "node:tls";
 
 export type Status = "pass" | "warn" | "fail";
 export type Check = { id: string; group: Group; label: string; status: Status; detail: string; fix?: string; weight: number };
-export type Group = "First look" | "Google" | "Sharing" | "Getting in touch";
+export type Group = "First look" | "Google" | "Sharing" | "Getting in touch" | "Trust";
 export type Report = {
   url: string;
   host: string;
@@ -16,6 +17,8 @@ export type Report = {
   snippet: { title: string; description: string; url: string };
   share: { title: string; description: string; image: string | null };
   checks: Check[];
+  trust: { since: string | null; domainExpires: string | null; certExpires: string | null; mail: { spf: boolean; dmarc: string | null; mx: boolean } };
+  suggest: { title: string; description: string; tags: string } | null;
 };
 
 const UA = "Mozilla/5.0 (compatible; ParamSiteCheck/1.0; +https://paramminhas.com/work/check)";
@@ -153,6 +156,87 @@ async function exists(u: string) {
   }
 }
 
+
+// ---------- Trust: email, domain and certificate, from public records ----------
+
+// DNS over HTTPS through Google's public resolver, so it works the same on any host.
+async function dnsTxt(name: string, type: "TXT" | "MX") {
+  try {
+    const r = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${type}`, { signal: AbortSignal.timeout(4000) });
+    const j = (await r.json()) as { Answer?: { data: string }[] };
+    return (j.Answer || []).map((a) => a.data.replace(/^"|"$/g, "").replace(/" "/g, ""));
+  } catch {
+    return [];
+  }
+}
+
+async function mailTrust(domain: string) {
+  const [txt, dmarc, mx] = await Promise.all([dnsTxt(domain, "TXT"), dnsTxt("_dmarc." + domain, "TXT"), dnsTxt(domain, "MX")]);
+  const d = dmarc.find((t) => /^v=DMARC1/i.test(t)) || null;
+  return { spf: txt.some((t) => /^v=spf1/i.test(t)), dmarc: d ? (d.match(/;\s*p=(\w+)/i)?.[1] || "none").toLowerCase() : null, mx: mx.length > 0 };
+}
+
+// Registry dates through RDAP. The IANA list says which registry serves each ending (.com, .in, .co ...).
+let rdapMap: Record<string, string> | null = null;
+async function domainDates(domain: string) {
+  try {
+    if (!rdapMap) {
+      const j = (await (await fetch("https://data.iana.org/rdap/dns.json", { signal: AbortSignal.timeout(4000) })).json()) as { services: [string[], string[]][] };
+      rdapMap = {};
+      for (const [tlds, urls] of j.services) for (const t of tlds) rdapMap[t] = urls[0];
+    }
+    const tld = domain.split(".").pop() || "";
+    const base = rdapMap[tld];
+    if (!base) return { since: null, expires: null };
+    const r = await fetch(`${base.replace(/\/$/, "")}/domain/${domain}`, { headers: { Accept: "application/rdap+json" }, signal: AbortSignal.timeout(5000) });
+    const j = (await r.json()) as { events?: { eventAction: string; eventDate: string }[] };
+    const ev = (a: string) => j.events?.find((e) => e.eventAction === a)?.eventDate?.slice(0, 10) || null;
+    return { since: ev("registration"), expires: ev("expiration") };
+  } catch {
+    return { since: null, expires: null };
+  }
+}
+
+function certExpiry(host: string): Promise<string | null> {
+  return new Promise((resolve) => {
+    try {
+      const sock = tls.connect({ host, port: 443, servername: host, timeout: 4000 }, () => {
+        const v = sock.getPeerCertificate()?.valid_to;
+        sock.end();
+        resolve(v ? new Date(v).toISOString().slice(0, 10) : null);
+      });
+      sock.on("error", () => resolve(null));
+      sock.on("timeout", () => { sock.destroy(); resolve(null); });
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+// The registrable domain: last two labels, or three for endings like co.in and co.uk.
+function rootDomain(host: string) {
+  const parts = host.replace(/^www\./, "").split(".");
+  const two = parts.slice(-2).join(".");
+  return /^(co|com|net|org|gov|ac|edu)\.[a-z]{2}$/.test(two) && parts.length > 2 ? parts.slice(-3).join(".") : two;
+}
+
+const daysTo = (d: string | null) => (d ? Math.round((Date.parse(d) - Date.now()) / 86_400_000) : null);
+
+// ---------- Written fixes: a title, description and share tags drawn from the page's own words ----------
+const LOOSE = /\s+(a|an|the|and|or|of|for|to|with|in|on|at|by|from|your|our|its|is|are|which|that|who|&)$/i;
+function clip(t: string, max: number) {
+  t = t.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max + 1);
+  const sentence = cut.lastIndexOf(". ");
+  if (sentence > max * 0.5) return cut.slice(0, sentence + 1);
+  const comma = Math.max(cut.lastIndexOf(", "), cut.lastIndexOf(" | "), cut.lastIndexOf(" - "), cut.lastIndexOf(": "));
+  let out = comma > max * 0.55 ? cut.slice(0, comma) : cut.slice(0, cut.lastIndexOf(" ") > 0 ? cut.lastIndexOf(" ") : max);
+  for (let i = 0; i < 3 && LOOSE.test(out); i++) out = out.replace(LOOSE, "");
+  return out.replace(/[,.;:\s|-]+$/, "");
+}
+const escAttr = (t: string) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
 export async function checkSite(input: string): Promise<Report> {
   let raw = input.trim();
   if (!/^https?:\/\//i.test(raw)) raw = "https://" + raw;
@@ -206,10 +290,14 @@ export async function checkSite(input: string): Promise<Report> {
   const textLen = decode(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")).length;
 
   const origin = `${base.protocol}//${base.host}`;
-  const [robotsRes, sitemapRes, ogOk] = await Promise.all([
+  const root = rootDomain(base.hostname);
+  const [robotsRes, sitemapRes, ogOk, mail, dates, cert] = await Promise.all([
     exists(origin + "/robots.txt"),
     exists(origin + "/sitemap.xml"),
     ogImage && /^https?:/.test(ogImage) ? imageOk(ogImage) : Promise.resolve(false),
+    mailTrust(root),
+    domainDates(root),
+    base.protocol === "https:" ? certExpiry(base.hostname) : Promise.resolve(null),
   ]);
   // Big sites list their sitemaps in robots.txt instead of at /sitemap.xml.
   const walled = robotsRes === "walled" || sitemapRes === "walled";
@@ -283,6 +371,51 @@ export async function checkSite(input: string): Promise<Report> {
     detail: analytics ? "An analytics tag was found." : "No analytics tag in the page itself. Some sites load it later through their own scripts, which this check can't see.",
     fix: "Add a privacy-friendly analytics tool and track enquiries as a goal." });
 
+  const mailOk = mail.spf && !!mail.dmarc;
+  add({ id: "mail", group: "Trust", weight: 6, label: "Your emails reach the inbox",
+    status: !mail.mx ? "warn" : mailOk && mail.dmarc !== "none" ? "pass" : mailOk || mail.spf ? "warn" : "fail",
+    detail: !mail.mx
+      ? `${root} doesn't receive email, so customers can't write to an address on your own domain.`
+      : `SPF ${mail.spf ? "set" : "missing"}, DMARC ${mail.dmarc ? `set to "${mail.dmarc}"` : "missing"}. ${mailOk ? "" : "Without both, Gmail is more likely to send your quotes and invoices to spam."}`.trim(),
+    fix: "Add an SPF record and a DMARC record (start with p=none, then quarantine) in your domain's DNS. Ten minutes with your email provider's guide." });
+  const dDays = daysTo(dates.expires);
+  add({ id: "domain", group: "Trust", weight: dDays === null ? 0 : 4, label: "Domain safe from expiring",
+    status: dDays === null ? "warn" : dDays > 60 ? "pass" : dDays > 21 ? "warn" : "fail",
+    detail: dDays === null ? "The registry didn't share its dates for this domain." : `Renews by ${dates.expires} (${dDays} days).${dates.since ? ` Registered ${dates.since.slice(0, 4)}.` : ""}`,
+    fix: "Turn on auto-renew with your registrar. An expired domain takes the site and email down together." });
+  const cDays = daysTo(cert);
+  add({ id: "cert", group: "Trust", weight: cDays === null ? 0 : 3, label: "Security certificate current",
+    status: cDays === null ? "warn" : cDays > 14 ? "pass" : cDays > 0 ? "warn" : "fail",
+    detail: cDays === null ? "We couldn't read the certificate." : `Valid until ${cert} (${cDays} days).`,
+    fix: "Use auto-renewing certificates (most hosts do this). An expired one shows a full-screen warning." });
+
+  // Written fixes, only where Google or sharing need them.
+  const h1Text = decode((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "").replace(/<[^>]+>/g, " "));
+  const ogSite = meta(head, "og:site_name");
+  const siteName = (ogSite && ogSite.length <= 24 ? ogSite : null) || base.hostname.replace(/^www\./, "").split(".")[0].replace(/^./, (x) => x.toUpperCase());
+  const paras = (html.match(/<p\b[^>]*>([\s\S]*?)<\/p>/gi) || [])
+    .map((p) => decode(p.replace(/<[^>]+>/g, " ")))
+    .filter((p) => p.length > 60 && !/cookie|copyright|©|all rights/i.test(p));
+  const needs = c.some((x) => ["title", "desc", "og"].includes(x.id) && x.status !== "pass");
+  let suggest: Report["suggest"] = null;
+  if (needs) {
+    const room = 60 - siteName.length - 3;
+    const lead = title && title.length >= 15 && title.length <= 65 ? title : clip(title && title.length >= 15 ? title : h1Text || ogTitle || siteName, room);
+    const sTitle = lead.toLowerCase().includes(siteName.toLowerCase()) ? clip(lead, 60) : `${lead} | ${siteName}`;
+    const srcDesc = desc && desc.length >= 70 ? desc : ogDesc && ogDesc.length >= 70 ? ogDesc : paras[0] || desc || "";
+    const sDesc = clip(srcDesc, 155);
+    const img = ogOk && ogImage ? ogImage : `${origin}/share.jpg`;
+    const tags = [
+      `<title>${escAttr(sTitle)}</title>`,
+      `<meta name="description" content="${escAttr(sDesc)}">`,
+      `<meta property="og:title" content="${escAttr(sTitle)}">`,
+      `<meta property="og:description" content="${escAttr(sDesc)}">`,
+      `<meta property="og:image" content="${escAttr(img)}">${ogOk ? "" : "  <!-- make a 1200x630 picture and put it here -->"}`,
+      `<meta name="twitter:card" content="summary_large_image">`,
+    ].join("\n");
+    if (sTitle && sDesc) suggest = { title: sTitle, description: sDesc, tags };
+  }
+
   const total = c.reduce((a, x) => a + x.weight, 0);
   const got = c.reduce((a, x) => a + (x.status === "pass" ? x.weight : x.status === "warn" ? x.weight / 2 : 0), 0);
 
@@ -296,5 +429,7 @@ export async function checkSite(input: string): Promise<Report> {
     snippet: { title: title || base.host, description: desc, url: base.toString() },
     share: { title: ogTitle || title || base.host, description: ogDesc || desc, image: ogOk ? ogImage : null },
     checks: c,
+    trust: { since: dates.since, domainExpires: dates.expires, certExpires: cert, mail },
+    suggest,
   };
 }
