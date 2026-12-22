@@ -6,7 +6,7 @@ import tls from "node:tls";
 
 export type Status = "pass" | "warn" | "fail";
 export type Check = { id: string; group: Group; label: string; status: Status; detail: string; fix?: string; weight: number };
-export type Group = "First look" | "Google" | "Sharing" | "Getting in touch" | "Trust";
+export type Group = "First look" | "Google" | "AI answers" | "Sharing" | "Getting in touch" | "Trust";
 export type Report = {
   url: string;
   host: string;
@@ -17,9 +17,15 @@ export type Report = {
   snippet: { title: string; description: string; url: string };
   share: { title: string; description: string; image: string | null };
   checks: Check[];
-  trust: { since: string | null; domainExpires: string | null; certExpires: string | null; mail: { spf: boolean; dmarc: string | null; mx: boolean } };
+  trust: { since: string | null; domainExpires: string | null; certExpires: string | null; mail: Mail };
   suggest: { title: string; description: string; tags: string } | null;
+  // What an AI assistant gets from the page: the plain words, and whether its crawler is let in.
+  ai: { words: number; excerpt: string; bots: { name: string; allowed: boolean | null }[]; llms: boolean };
+  brand: { wikidata: { id: string; label: string } | null; profiles: string[] };
+  pages: { path: string; status: number | null; title: string; desc: boolean; noindex: boolean }[];
+  rank?: { sites: number; betterThan: number | null } | null;
 };
+export type Mail = { spf: boolean; dmarc: string | null; mx: boolean; dkim: string[]; provider: string | null; spfInclude: string | null };
 
 const UA = "Mozilla/5.0 (compatible; ParamSiteCheck/1.0; +https://paramminhas.com/work/check)";
 // Second try for sites that turn away unknown bots: read the page the way a phone browser would.
@@ -170,11 +176,92 @@ async function dnsTxt(name: string, type: "TXT" | "MX") {
   }
 }
 
-async function mailTrust(domain: string) {
-  const [txt, dmarc, mx] = await Promise.all([dnsTxt(domain, "TXT"), dnsTxt("_dmarc." + domain, "TXT"), dnsTxt(domain, "MX")]);
+// DKIM keys sit under a selector name that the mail service picks. These cover Google, Microsoft,
+// Zoho, Resend, Mailchimp, Amazon SES style setups and the usual defaults.
+const DKIM_SEL = ["google", "selector1", "selector2", "default", "resend", "k1", "k2", "s1", "s2", "zoho", "mail", "dkim", "smtp", "sig1", "zmail"];
+async function mailTrust(domain: string): Promise<Mail> {
+  const [txt, dmarc, mx, ...keys] = await Promise.all([
+    dnsTxt(domain, "TXT"),
+    dnsTxt("_dmarc." + domain, "TXT"),
+    dnsTxt(domain, "MX"),
+    ...DKIM_SEL.map((sel) => dnsTxt(`${sel}._domainkey.${domain}`, "TXT")),
+  ]);
   const d = dmarc.find((t) => /^v=DMARC1/i.test(t)) || null;
-  return { spf: txt.some((t) => /^v=spf1/i.test(t)), dmarc: d ? (d.match(/;\s*p=(\w+)/i)?.[1] || "none").toLowerCase() : null, mx: mx.length > 0 };
+  const mxs = mx.join(" ").toLowerCase();
+  const provider = /google\.com|googlemail/.test(mxs) ? "Google Workspace" : /outlook\.com/.test(mxs) ? "Microsoft 365" : /zoho\./.test(mxs) ? "Zoho Mail" : /secureserver\.net/.test(mxs) ? "GoDaddy email" : null;
+  const spfInclude = provider === "Google Workspace" ? "include:_spf.google.com" : provider === "Microsoft 365" ? "include:spf.protection.outlook.com" : provider === "Zoho Mail" ? (/zoho\.in/.test(mxs) ? "include:zoho.in" : "include:zoho.com") : provider === "GoDaddy email" ? "include:secureserver.net" : null;
+  return {
+    spf: txt.some((t) => /^v=spf1/i.test(t)),
+    dmarc: d ? (d.match(/;\s*p=(\w+)/i)?.[1] || "none").toLowerCase() : null,
+    mx: mx.length > 0,
+    dkim: DKIM_SEL.filter((_, i) => keys[i].some((t) => /(^|;)\s*p=[A-Za-z0-9+/]{20}/.test(t))),
+    provider,
+    spfInclude,
+  };
 }
+
+// ---------- AI answers: crawler access, brand facts ----------
+
+// The crawlers that fetch pages for answers (not for training). Google's AI Overviews and Copilot read through the normal search crawlers.
+const ANSWER_BOTS: [string, string][] = [["ChatGPT", "oai-searchbot"], ["Perplexity", "perplexitybot"], ["Google AI Overviews", "googlebot"], ["Copilot", "bingbot"]];
+function botAllowed(robots: string | null, agent: string): boolean | null {
+  if (robots === null) return null;
+  const groups: { agents: string[]; dis: string[]; allow: string[] }[] = [];
+  let cur: { agents: string[]; dis: string[]; allow: string[] } | null = null;
+  let lastWasAgent = false;
+  for (const lineRaw of robots.split(/\r?\n/)) {
+    const line = lineRaw.replace(/#.*/, "").trim();
+    const m = line.match(/^([a-z-]+)\s*:\s*(.*)$/i);
+    if (!m) continue;
+    const k = m[1].toLowerCase();
+    const v = m[2].trim();
+    if (k === "user-agent") {
+      if (!cur || !lastWasAgent) groups.push((cur = { agents: [], dis: [], allow: [] }));
+      cur.agents.push(v.toLowerCase());
+      lastWasAgent = true;
+    } else {
+      lastWasAgent = false;
+      if (!cur) continue;
+      if (k === "disallow") cur.dis.push(v);
+      if (k === "allow") cur.allow.push(v);
+    }
+  }
+  const own = groups.filter((g) => g.agents.some((a) => a !== "*" && agent.startsWith(a)));
+  const use = own.length ? own : groups.filter((g) => g.agents.includes("*"));
+  return !use.some((g) => g.dis.some((d) => d === "/" || d === "/*") && !g.allow.some((a) => a === "/" || a === "/*"));
+}
+
+// Does Wikidata, the open database Google and AI assistants draw on, list this site as someone's official website?
+async function wikidataFor(name: string, root: string) {
+  const ua = { "User-Agent": "ParamSiteCheck/1.0 (https://paramminhas.com/work/check)" };
+  try {
+    const s = (await (await fetch(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(name)}&language=en&limit=7&format=json`, { headers: ua, signal: AbortSignal.timeout(3500) })).json()) as { search?: { id: string; label: string }[] };
+    const ids = (s.search || []).map((x) => x.id);
+    if (!ids.length) return null;
+    const e = (await (await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${ids.join("|")}&props=claims|labels&languages=en&format=json`, { headers: ua, signal: AbortSignal.timeout(3500) })).json()) as {
+      entities?: Record<string, { labels?: { en?: { value: string } }; claims?: { P856?: { mainsnak?: { datavalue?: { value?: string } } }[] } }>;
+    };
+    for (const id of ids) {
+      const ent = e.entities?.[id];
+      const sites = (ent?.claims?.P856 || []).map((c) => String(c.mainsnak?.datavalue?.value || ""));
+      if (sites.some((u) => { try { return rootDomain(new URL(u).hostname) === root; } catch { return false; } })) return { id, label: ent?.labels?.en?.value || name };
+    }
+    return null;
+  } catch {
+    return undefined; // couldn't ask
+  }
+}
+
+const PROFILES: [string, RegExp][] = [
+  ["Instagram", /instagram\.com\/[A-Za-z0-9_.]+/i],
+  ["LinkedIn", /linkedin\.com\/(company|in|school)\/[^"'\s/]+/i],
+  ["X", /(twitter|x)\.com\/[A-Za-z0-9_]+/i],
+  ["YouTube", /youtube\.com\/(@|channel\/|c\/|user\/)[^"'\s/]+/i],
+  ["Facebook", /facebook\.com\/[A-Za-z0-9.]+/i],
+  ["Spotify", /open\.spotify\.com\/(artist|user|show)\//i],
+  ["Wikipedia", /wikipedia\.org\/wiki\//i],
+  ["Crunchbase", /crunchbase\.com\/(organization|person)\//i],
+];
 
 // Registry dates through RDAP. The IANA list says which registry serves each ending (.com, .in, .co ...).
 let rdapMap: Record<string, string> | null = null;
@@ -237,6 +324,36 @@ function clip(t: string, max: number) {
 }
 const escAttr = (t: string) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
+// The page as plain text, the way a crawler that doesn't run JavaScript gets it. Menus and footers are left out.
+function plainText(html: string, fromHeadline = false) {
+  const h1 = html.search(/<h1\b/i);
+  const body = (fromHeadline && h1 > 0 ? html.slice(h1) : null) || html.match(/<main\b[\s\S]*<\/main>/i)?.[0] || html.replace(/<head\b[\s\S]*?<\/head>|<header\b[\s\S]*?<\/header>|<nav\b[\s\S]*?<\/nav>|<footer\b[\s\S]*?<\/footer>/gi, " ");
+  return decode(body.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>|<svg[\s\S]*?<\/svg>|<template[\s\S]*?<\/template>/gi, " ").replace(/<[^>]+>/g, " "));
+}
+
+// Up to five pages from the menu, so one good home page can't hide a broken site.
+function menuLinks(html: string, base: URL) {
+  const zone = (html.match(/<header\b[\s\S]*?<\/header>|<nav\b[\s\S]*?<\/nav>/gi) || []).join(" ");
+  const pick = (src: string) => {
+    const out: string[] = [];
+    for (const t of tags(src, "a")) {
+      const h = attr(t, "href");
+      if (!h || /^(#|mailto:|tel:|javascript:)/i.test(h)) continue;
+      let u: URL;
+      try { u = new URL(h, base); } catch { continue; }
+      if (u.hostname.replace(/^www\./, "") !== base.hostname.replace(/^www\./, "")) continue;
+      if (/\.(pdf|jpe?g|png|gif|webp|svg|zip|mp4|xml)$/i.test(u.pathname)) continue;
+      const path = u.pathname.replace(/\/$/, "") || "/";
+      if (path === (base.pathname.replace(/\/$/, "") || "/")) continue;
+      if (!out.includes(path)) out.push(path);
+    }
+    return out;
+  };
+  const list = pick(zone);
+  for (const x of pick(html)) if (list.length < 5 && !list.includes(x)) list.push(x);
+  return list.slice(0, 5);
+}
+
 export async function checkSite(input: string): Promise<Report> {
   let raw = input.trim();
   if (!/^https?:\/\//i.test(raw)) raw = "https://" + raw;
@@ -291,13 +408,38 @@ export async function checkSite(input: string): Promise<Report> {
 
   const origin = `${base.protocol}//${base.host}`;
   const root = rootDomain(base.hostname);
-  const [robotsRes, sitemapRes, ogOk, mail, dates, cert] = await Promise.all([
+  const ogSite = meta(head, "og:site_name");
+  const titleBrand = title.split(/\s[-|·–:]\s/).pop()?.trim() || "";
+  const siteName = (ogSite && ogSite.length <= 24 ? ogSite : null) || (titleBrand && titleBrand !== title && titleBrand.length <= 24 ? titleBrand : null) || base.hostname.replace(/^www\./, "").split(".")[0].replace(/^./, (x) => x.toUpperCase());
+  const ua = readAs === "browser" ? BROWSER_UA : UA;
+  const pagePaths = menuLinks(html, base);
+  const [robotsRes, sitemapRes, ogOk, mail, dates, cert, llmsRes, wd, pages] = await Promise.all([
     exists(origin + "/robots.txt"),
     exists(origin + "/sitemap.xml"),
     ogImage && /^https?:/.test(ogImage) ? imageOk(ogImage) : Promise.resolve(false),
     mailTrust(root),
     domainDates(root),
     base.protocol === "https:" ? certExpiry(base.hostname) : Promise.resolve(null),
+    exists(origin + "/llms.txt"),
+    wikidataFor(siteName, root),
+    Promise.all(
+      pagePaths.map(async (path) => {
+        try {
+          const r = await get(origin + path, 5000, ua);
+          if (looksBlocked(r.status, r.body)) return { path, status: null, title: "", desc: false, noindex: false };
+          const h = r.body.slice(0, Math.max(r.body.search(/<\/head>/i), 0) || 600_000);
+          return {
+            path,
+            status: r.status,
+            title: decode(h.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || ""),
+            desc: !!meta(h, "description"),
+            noindex: /noindex/i.test((meta(h, "robots") || "") + " " + (r.headers.get("x-robots-tag") || "")),
+          };
+        } catch {
+          return { path, status: 0, title: "", desc: false, noindex: false };
+        }
+      }),
+    ),
   ]);
   // Big sites list their sitemaps in robots.txt instead of at /sitemap.xml.
   const walled = robotsRes === "walled" || sitemapRes === "walled";
@@ -371,13 +513,64 @@ export async function checkSite(input: string): Promise<Report> {
     detail: analytics ? "An analytics tag was found." : "No analytics tag in the page itself. Some sites load it later through their own scripts, which this check can't see.",
     fix: "Add a privacy-friendly analytics tool and track enquiries as a goal." });
 
-  const mailOk = mail.spf && !!mail.dmarc;
+  const text = plainText(html);
+  const words = text ? text.split(/\s+/).length : 0;
+  const robotsBody = robots ? robots.body : robotsRes === "walled" ? null : "";
+  const bots = ANSWER_BOTS.map(([name, agent]) => ({ name, allowed: botAllowed(robotsBody, agent) }));
+  const shut = bots.filter((b) => b.allowed === false).map((b) => b.name);
+  add({ id: "aibots", group: "AI answers", weight: robotsBody === null ? 0 : 7, label: "AI assistants can read you",
+    status: robotsBody === null ? "warn" : !shut.length ? "pass" : shut.includes("ChatGPT") || shut.includes("Google AI Overviews") ? "fail" : "warn",
+    detail: robotsBody === null ? "The site turned our checker away from robots.txt, so we can't tell. Not counted in the score."
+      : shut.length ? `Your robots.txt shuts out ${shut.join(", ")}, so they can't quote or recommend you.` : "ChatGPT, Perplexity, Google's AI Overviews and Copilot are all allowed in.",
+    fix: "Remove the Disallow lines for the answer crawlers (OAI-SearchBot, PerplexityBot) in robots.txt. You can still block training crawlers like GPTBot." });
+  add({ id: "aitext", group: "AI answers", weight: 5, label: "Enough words to quote", status: words >= 250 ? "pass" : words >= 80 ? "warn" : "fail",
+    detail: `An AI assistant reads ${words.toLocaleString("en-IN")} words on this page.${words < 250 ? " That's too little to say who you are, what you do and where." : ""}`,
+    fix: "Write a plain paragraph that says who you are, what you offer, for whom and where, in the HTML itself." });
+  const llms = !!(llmsRes && llmsRes !== "walled" && !/^\s*</.test(llmsRes.body) && llmsRes.body.trim().length > 20);
+  add({ id: "llms", group: "AI answers", weight: 1, label: "A summary file for AI (llms.txt)", status: llms ? "pass" : "warn",
+    detail: llms ? "Found llms.txt, a plain summary of the site for AI tools." : "No llms.txt. It's new and optional, but cheap: a short plain summary of who you are and your key pages.",
+    fix: "Add /llms.txt with your name, one paragraph on what you do, and links to your main pages." });
+  const ldText = ld.join(" ");
+  const sameAs = Array.from(ldText.matchAll(/"sameAs"\s*:\s*(\[[^\]]*\]|"[^"]*")/g)).map((m) => m[1]).join(" ");
+  const profileSrc = sameAs + " " + (html.match(/href\s*=\s*["'][^"']+["']/gi) || []).join(" ");
+  const profiles = PROFILES.filter(([, re]) => re.test(profileSrc)).map(([n]) => n);
+  const wdKnown = wd !== undefined;
+  add({ id: "brand", group: "AI answers", weight: 5, label: "Known as a brand",
+    status: wd && profiles.length >= 2 ? "pass" : wd || profiles.length >= 2 ? "warn" : "fail",
+    detail: `${wd ? `Wikidata lists ${wd.label} with this site as its official website (${wd.id}).` : wdKnown ? "Wikidata has no entry that names this site as its official website." : "Wikidata didn't answer, so we couldn't check it."} ${profiles.length ? `The page links ${profiles.length} profile${profiles.length > 1 ? "s" : ""}: ${profiles.join(", ")}.` : "The page links no social profiles."}`,
+    fix: "Link your real profiles from the site (and in Organization JSON-LD as sameAs), and add a Wikidata entry with your official website. That's how Google and AI tools connect you to one brand." });
+
+  const homeTitle = title.trim().toLowerCase();
+  const seen = pages.filter((p) => p.status !== null);
+  const broken = seen.filter((p) => !p.status || p.status >= 400);
+  const ok = seen.filter((p) => p.status && p.status < 400);
+  const key = (t: string) => t.trim().toLowerCase();
+  const count = (t: string) => ok.filter((p) => key(p.title) === t).length + (homeTitle === t ? 1 : 0);
+  const dup = ok.filter((p) => p.title && count(key(p.title)) > 1);
+  const noTitle = seen.filter((p) => p.status && p.status < 400 && !p.title);
+  add({ id: "pages", group: "Google", weight: seen.length ? 5 : 0, label: "Your other pages hold up",
+    status: !seen.length ? "warn" : broken.length ? "fail" : dup.length || noTitle.length ? "warn" : "pass",
+    detail: !seen.length ? "We found no other pages linked from the menu." : broken.length
+      ? `${broken.length} of ${seen.length} pages in your menu don't open: ${broken.map((p) => p.path).join(", ")}.`
+      : dup.length || noTitle.length ? `${dup.length + noTitle.length} of ${seen.length} menu pages share a title with another page or have none, so Google can't tell them apart.`
+      : `${seen.length} pages from your menu open and each has its own title.`,
+    fix: "Fix or remove broken menu links, and give every page its own title that says what's on it." });
+
+  // Gmail and Outlook look for three things: SPF (who may send for you), DKIM (a signature on each email) and DMARC (what to do with fakes).
+  const signed = mail.spf || mail.dkim.length > 0;
+  const mailFull = mail.spf && mail.dkim.length > 0 && !!mail.dmarc && mail.dmarc !== "none";
+  const missing = [!mail.spf && "SPF", !mail.dkim.length && "DKIM", !mail.dmarc && "DMARC"].filter(Boolean) as string[];
+  const mailFix = [
+    !mail.spf && `Add a TXT record on ${root}: v=spf1 ${mail.spfInclude || "include:<your email provider>"} ~all`,
+    !mail.dkim.length && `Turn on DKIM in ${mail.provider || "your email provider"}'s admin and add the record it gives you.`,
+    (!mail.dmarc || mail.dmarc === "none") && `${mail.dmarc ? "Change" : "Add"} the TXT record on _dmarc.${root} to: v=DMARC1; p=quarantine`,
+  ].filter(Boolean).join(" ");
   add({ id: "mail", group: "Trust", weight: 6, label: "Your emails reach the inbox",
-    status: !mail.mx ? "warn" : mailOk && mail.dmarc !== "none" ? "pass" : mailOk || mail.spf ? "warn" : "fail",
+    status: !mail.mx ? "warn" : mailFull ? "pass" : signed ? "warn" : "fail",
     detail: !mail.mx
       ? `${root} doesn't receive email, so customers can't write to an address on your own domain.`
-      : `SPF ${mail.spf ? "set" : "missing"}, DMARC ${mail.dmarc ? `set to "${mail.dmarc}"` : "missing"}. ${mailOk ? "" : "Without both, Gmail is more likely to send your quotes and invoices to spam."}`.trim(),
-    fix: "Add an SPF record and a DMARC record (start with p=none, then quarantine) in your domain's DNS. Ten minutes with your email provider's guide." });
+      : `${mail.provider ? `Email runs on ${mail.provider}. ` : ""}SPF ${mail.spf ? "set" : "missing"}, DKIM ${mail.dkim.length ? "set" : "not found"}, DMARC ${mail.dmarc ? `set to "${mail.dmarc}"` : "missing"}.${mailFull ? " All three checks Gmail and Outlook look for are in place." : missing.length ? ` Without ${missing.join(" and ")}, your quotes and invoices are more likely to land in spam.` : " DMARC on \"none\" means nothing stops someone sending fake email in your name."}`,
+    fix: mailFix || "Nothing to fix." });
   const dDays = daysTo(dates.expires);
   add({ id: "domain", group: "Trust", weight: dDays === null ? 0 : 4, label: "Domain safe from expiring",
     status: dDays === null ? "warn" : dDays > 60 ? "pass" : dDays > 21 ? "warn" : "fail",
@@ -391,8 +584,6 @@ export async function checkSite(input: string): Promise<Report> {
 
   // Written fixes, only where Google or sharing need them.
   const h1Text = decode((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "").replace(/<[^>]+>/g, " "));
-  const ogSite = meta(head, "og:site_name");
-  const siteName = (ogSite && ogSite.length <= 24 ? ogSite : null) || base.hostname.replace(/^www\./, "").split(".")[0].replace(/^./, (x) => x.toUpperCase());
   const paras = (html.match(/<p\b[^>]*>([\s\S]*?)<\/p>/gi) || [])
     .map((p) => decode(p.replace(/<[^>]+>/g, " ")))
     .filter((p) => p.length > 60 && !/cookie|copyright|©|all rights/i.test(p));
@@ -431,5 +622,8 @@ export async function checkSite(input: string): Promise<Report> {
     checks: c,
     trust: { since: dates.since, domainExpires: dates.expires, certExpires: cert, mail },
     suggest,
+    ai: { words, excerpt: clip(plainText(html, true), 520), bots, llms },
+    brand: { wikidata: wd || null, profiles },
+    pages,
   };
 }

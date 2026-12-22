@@ -4,7 +4,7 @@ import { SiteCheck } from "@/components/work/SiteCheck";
 export const metadata: Metadata = {
   title: "Free website and brand check: see what Google and customers see",
   description:
-    "Paste your website and get a free score in 20 seconds: your Google snippet, WhatsApp share card, speed, mobile view, structured data and how easy you are to contact, with the fixes that bring more enquiries. By Param Minhas.",
+    "Paste your website and get a free score in 20 seconds: your Google snippet, what ChatGPT reads, five more pages, WhatsApp share card, speed, email deliverability and how easy you are to contact, with the fixes written for you. By Param Minhas.",
   alternates: { canonical: "https://paramminhas.com/work/check" },
   openGraph: {
     title: "Free website and brand check",
