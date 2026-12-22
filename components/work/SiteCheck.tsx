@@ -83,7 +83,7 @@ export function SiteCheck({ initialUrl = "" }: { initialUrl?: string }) {
     } catch {}
   }
 
-  const fixes = report ? report.checks.filter((c) => c.status !== "pass").sort((a, b) => rank[a.status] - rank[b.status] || b.weight - a.weight) : [];
+  const fixes = report ? report.checks.filter((c) => c.status !== "pass" && c.weight > 0).sort((a, b) => rank[a.status] - rank[b.status] || b.weight - a.weight) : [];
 
   return (
     <div className={`${w.page} ${w.dark}`}>
