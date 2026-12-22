@@ -142,9 +142,11 @@ function link(html: string, rel: string) {
   return null;
 }
 
+// Fetches a side file. "walled" means the site refused us (403/429/503), which is not the same as missing.
 async function exists(u: string) {
   try {
     const r = await get(u, 5000);
+    if (r.status === 403 || r.status === 429 || r.status === 503) return "walled" as const;
     return r.status >= 200 && r.status < 300 ? r : null;
   } catch {
     return null;
@@ -204,12 +206,15 @@ export async function checkSite(input: string): Promise<Report> {
   const textLen = decode(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")).length;
 
   const origin = `${base.protocol}//${base.host}`;
-  const [robots, sitemapXml, ogOk] = await Promise.all([
+  const [robotsRes, sitemapRes, ogOk] = await Promise.all([
     exists(origin + "/robots.txt"),
     exists(origin + "/sitemap.xml"),
     ogImage && /^https?:/.test(ogImage) ? imageOk(ogImage) : Promise.resolve(false),
   ]);
   // Big sites list their sitemaps in robots.txt instead of at /sitemap.xml.
+  const walled = robotsRes === "walled" || sitemapRes === "walled";
+  const robots = robotsRes === "walled" ? null : robotsRes;
+  const sitemapXml = sitemapRes === "walled" ? null : sitemapRes;
   const sitemap = sitemapXml || (robots && /^\s*sitemap\s*:/im.test(robots.body) ? robots : null);
 
   const c: Check[] = [];
@@ -250,8 +255,11 @@ export async function checkSite(input: string): Promise<Report> {
   add({ id: "canonical", group: "Google", weight: 3, label: "Canonical address", status: canonical ? "pass" : "warn",
     detail: canonical ? `Points to ${canonical}.` : "No canonical tag, so www, non-www and tracking links can split your ranking.",
     fix: "Add a canonical link to the one address you want indexed." });
-  add({ id: "sitemap", group: "Google", weight: 4, label: "Sitemap and robots.txt", status: robots && sitemap ? "pass" : robots || sitemap ? "warn" : "fail",
-    detail: `robots.txt ${robots ? "found" : "missing"}, sitemap ${sitemap ? "found" : "missing"}.`,
+  add({ id: "sitemap", group: "Google", weight: walled && !(robots && sitemap) ? 0 : 4, label: "Sitemap and robots.txt",
+    status: robots && sitemap ? "pass" : walled || robots || sitemap ? "warn" : "fail",
+    detail: walled && !(robots && sitemap)
+      ? "The site turned our checker away from these files, so we can't tell. Not counted in the score."
+      : `robots.txt ${robots ? "found" : "missing"}, sitemap ${sitemap ? "found" : "missing"}.`,
     fix: "Publish both so Google finds every page." });
   add({ id: "lang", group: "Google", weight: 2, label: "Language set", status: lang ? "pass" : "warn",
     detail: lang ? `Language is ${lang}.` : "The page doesn't say what language it is in.", fix: 'Add lang="en" to the html tag.' });
