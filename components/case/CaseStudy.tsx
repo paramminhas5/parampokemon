@@ -1,0 +1,131 @@
+import Link from "next/link";
+import { DR, LOG, MOVES, SERPS, STATS, VIEWS, type Serp } from "@/lib/ccd-case";
+import { EnquiryForm } from "@/components/work/EnquiryForm";
+import w from "@/components/work/work.module.css";
+import { Curve } from "./Curve";
+import s from "./case.module.css";
+
+export type CaseLook = "a" | "b" | "c";
+const H1 = "A site I built on my own now outranks Skillbox and BookMyShow on some of India's show searches.";
+const LEAD = "Cats Can Dance is a music company I co-founded with Satwik Harisenani in Bengaluru. I designed, built and marketed the site myself, with no agency, no engineers and no ad spend. This is how it went from nothing on Google to 876 clicks a week in under eight weeks.";
+
+function Shot({ r, big }: { r: Serp; big?: boolean }) {
+  return (
+    <figure className={`${s.serp} ${big ? s.serpBig : ""}`}>
+      <a href={`https://www.google.co.in/search?q=${encodeURIComponent(r.q)}&gl=in&pws=0`} target="_blank" rel="noopener" className={s.q}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+        <span>{r.q}</span><small>Search it ↗</small>
+      </a>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={r.img} width={r.w} height={r.h} alt={`Google India results for ${r.q}. ${r.line}`} />
+      <figcaption>{r.line}</figcaption>
+    </figure>
+  );
+}
+
+const Stats = () => (
+  <div className={s.stats}>{STATS.map((x) => <div key={x.n}><b>{x.n}</b><span>{x.l}</span></div>)}</div>
+);
+
+const Proof = ({ skip = 0 }: { skip?: number }) => (
+  <section className={s.sec}>
+    <h2>{skip ? "Three more, taken the same night" : "The searches, as Google showed them"}</h2>
+    <div className={s.serps}>{SERPS.slice(skip).map((r) => <Shot key={r.q} r={r} />)}</div>
+    <p className={s.src}>Google India on 23 December 2026, with personalised results switched off. Rankings move every day, so search them yourself. On the MRAK search District was above us with its Goa show, and the BookMyShow link was for a different Bangalore night.</p>
+  </section>
+);
+
+const Small = () => (
+  <section className={s.sec}>
+    <h2>We are the smallest of the four</h2>
+    <p className={s.p}>Ahrefs scores how strong a website is from 0 to 100, mostly by who links to it. A new site at 6 is not supposed to sit above one at 82, so every one of those results had to be won with a better page.</p>
+    <div className={s.bars}>
+      {DR.map((d) => <div key={d.n} className={d.us ? s.us : undefined}><span>{d.n}</span><i><u style={{ width: `${d.v}%` }} /></i><b>{d.v}</b></div>)}
+    </div>
+    <p className={s.src}>Source: Ahrefs domain rating, 23 December 2026.</p>
+  </section>
+);
+
+const Robots = () => {
+  const p = (n: number) => `${(n / VIEWS.all) * 100}%`;
+  return (
+    <section className={s.sec}>
+      <h2>I threw out most of my own traffic</h2>
+      <p className={s.p}>In four days in December our dashboard counted 12,785 page views. When I split them by country, 5,317 came from China, nearly all of them one page per visitor with nothing sending them there. That is a robot copying the site. So I only count India, which left 1,926.</p>
+      <div className={s.split} role="img" aria-label="12,785 page views counted, 1,926 from India kept">
+        <span style={{ width: p(VIEWS.india) }} className={s.keep} /><span style={{ width: p(VIEWS.china) }} className={s.bot} /><span style={{ flex: 1 }} className={s.rest} />
+      </div>
+      <ul className={s.key}>
+        <li><i className={s.keep} />India, the only part I count <b>1,926</b></li>
+        <li><i className={s.bot} />China, mostly a robot <b>5,317</b></li>
+        <li><i className={s.rest} />Everywhere else, left out too <b>5,542</b></li>
+      </ul>
+      <p className={s.p}>Two separate counters agree on the people. Google counted 2,544 clicks from India in the three months to 20 December, almost all of them after 22 November. From 22 November to 20 December our own analytics counted 2,535 visitors from India arriving from Google. Bots that collect pages to train AI have been told to stay out since November.</p>
+      <p className={s.src}>Sources: Vercel Web Analytics, 18 to 21 December 2026, and Google Search Console.</p>
+    </section>
+  );
+};
+
+const How = () => (
+  <section className={s.sec}>
+    <h2>What I did differently</h2>
+    <ol className={s.moves}>{MOVES.map((m) => <li key={m.h}><h3>{m.h}</h3><p>{m.p}</p></li>)}</ol>
+  </section>
+);
+
+const Who = () => (
+  <section className={s.sec}>
+    <h2>Who did what</h2>
+    <p className={s.p}>The product, design, code, data, search and marketing are my work, done with AI tools I direct and check. Satwik is my co-founder. Tarang joined in December and looks after bookings.</p>
+    <p className={s.p}>It is still early. Google shows us far more often than people pick us, and on the biggest tours we are around ninth. That is what I am working on now.</p>
+    <a className={s.press} href="https://economictimes.indiatimes.com/industry/media/entertainment/fred-agains-india-tour-puts-indian-electronic-music-on-the-global-stage/articleshow/136890039.cms" target="_blank" rel="noopener"><b>The Economic Times</b><span>Quoted Satwik and me on Fred again..&apos;s India tour, 20 December 2026 ↗</span></a>
+  </section>
+);
+
+function Log() {
+  return (
+    <section className={s.sec}>
+      <ol className={s.log}>
+        {LOG.map((e) => (
+          <li key={e.d}>
+            <div className={s.logD}><b>{e.d}</b>{e.n && <span>{e.n}</span>}</div>
+            <div className={s.logB}>
+              <h3>{e.h}</h3><p>{e.p}</p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {e.img && <img src={e.img} alt={e.alt} loading="lazy" />}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+export function CaseStudy({ look }: { look: CaseLook }) {
+  const head = (
+    <header className={s.head}>
+      <div className={s.kicker}>Case study · Cats Can Dance · 30 Oct to 23 Dec 2026</div>
+      <h1>{H1}</h1>
+      <p>{LEAD}</p>
+    </header>
+  );
+  return (
+    <div className={`${w.page} ${w.dark} ${s.root}`}>
+      <nav className={w.nav}>
+        <Link href="/work" className={w.navLink}>← Work</Link>
+        <a href="https://catscandance.com" target="_blank" rel="noopener" className={w.navLink}>See the site</a>
+        <a href="#enquire" className={w.navCta}>Hire me</a>
+      </nav>
+      <main className={s.main}>
+        {look === "a" && <>{head}<Curve tall /><Stats /><Proof /><Small /><Robots /><How /><Who /></>}
+        {look === "b" && <><div className={s.duo}>{head}<Shot r={SERPS[0]} big /></div><Proof skip={1} /><Small /><section className={s.sec}><h2>From nothing to 876 clicks a week</h2><Curve /><Stats /></section><Robots /><How /><Who /></>}
+        {look === "c" && <>{head}<Log /><section className={s.sec}><h2>The whole climb</h2><Curve /><Stats /></section><Small /><Robots /><How /><Who /></>}
+        <section className={s.sec} id="enquire">
+          <h2>Want this for your brand?</h2>
+          <p className={s.p}>Tell me what you sell and who you are up against. It comes straight to my inbox and I reply myself.</p>
+          <EnquiryForm source="case-ccd" needs={["Marketing and growth"]} />
+        </section>
+      </main>
+    </div>
+  );
+}
