@@ -58,6 +58,7 @@
 .pressOutlet { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .pressTitle { grid-column: 1; font-size: 15px; line-height: 1.4; }
 .pressDate { grid-row: 1; grid-column: 2; font-size: 12px; color: var(--muted); }
+.study { display: inline-flex; align-items: center; min-height: 48px; margin: 18px 0; padding: 0 20px; border-radius: 6px; background: var(--accent); color: var(--onAccent); font-size: 16px; font-weight: 800; text-decoration: none; }
 .more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--accent); text-decoration: none; }
 
 .earlier { display: flex; flex-direction: column; gap: 10px; }

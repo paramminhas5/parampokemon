@@ -155,6 +155,7 @@ export function CaseBlock({ c, i }: { c: Case; i: number }) {
           </div>
         ))}
       </div>
+      {c.study && <Link href={c.study} className={s.study}>Read the case study →</Link>}
       {c.timeline && c.timeline.length > 0 && (
         <ol className={s.timeline}>
           {c.timeline.map((t) => (
