@@ -8,7 +8,6 @@ export const SERPS: Serp[] = [
   // Boris Brejcha: two ads and Google's AI answer sit above the results.
   { q: "spacetech arena bangalore", img: "/work/ccd-case/spacetech.jpg", w: 1120, h: 1072, line: "First on the page, above Google's own AI answer, which links to us, and above Skillbox, which sells the tickets." },
   { q: "boris brejcha india tour 2026 delhi", img: "/work/ccd-case/boris.jpg", w: 1449, h: 532, line: "First result under the ads and Google's AI answer, above Bandsintown, Facebook and the artist's own website." },
-  { q: "mrak bangalore", img: "/work/ccd-case/mrak.jpg", w: 1120, h: 600, line: "Third link on the page, above Skillbox, which sells the tickets, and above BookMyShow." },
   { q: "adam trigger buen delhi", img: "/work/ccd-case/adam.jpg", w: 1120, h: 1072, line: "First on the page, and the link inside Google's own AI answer. The sellers, Mepass and Skillbox, come after." },
   { q: "yussef dayes mumbai", img: "/work/ccd-case/yussef.jpg", w: 1120, h: 402, line: "First on the page, above the seller, three weeks after the show. Google's AI answer links to us here too." },
   { q: "khxdeej booking", img: "/work/ccd-case/khxdeej.jpg", w: 1120, h: 480, line: "First for booking the artist, above the artist's own Instagram, then Resident Advisor and Skillbox. Google's AI answer sends people to our page too." },
@@ -16,12 +15,12 @@ export const SERPS: Serp[] = [
 ];
 
 // Sites found below us on the live searches above. Rating: Ahrefs domain rating, free tool, read 23 Dec 2026.
+// BookMyShow (82) is left out: "mrak bangalore" was our only one and it flipped at 08:20 IST on 23 Dec.
 // District (78) is left out because no search was found with us above it.
 export const ABOVE: { n: string; v: number; on?: string }[] = [
   { n: "Bandsintown", v: 91, on: "yanamaste india tour, boris brejcha india tour 2026 delhi" },
   { n: "Resident Advisor", v: 87, on: "khxdeej booking" },
-  { n: "BookMyShow", v: 82, on: "mrak bangalore" },
-  { n: "Skillbox", v: 69, on: "spacetech arena bangalore, mrak bangalore, adam trigger buen delhi, khxdeej booking" },
+  { n: "Skillbox", v: 69, on: "spacetech arena bangalore, adam trigger buen delhi, khxdeej booking" },
   { n: "Cats Can Dance", v: 6 },
 ];
 
@@ -33,7 +32,6 @@ export const BOARD: { q: string; at: string; under: string[] }[] = [
   { q: "adam trigger buen delhi", at: "1st", under: ["Mepass", "Skillbox"] },
   { q: "yussef dayes mumbai", at: "1st", under: ["the ticket seller"] },
   { q: "yanamaste india tour", at: "2nd", under: ["Bandsintown"] },
-  { q: "mrak bangalore", at: "3rd", under: ["Skillbox", "BookMyShow"] },
 ];
 
 // From our page going up (published_at in the CCD database) to the end of its first day on Google, rounded up to whole days,

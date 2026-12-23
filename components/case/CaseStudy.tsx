@@ -84,11 +84,11 @@ export function CaseStudy({ opening = "page" }: { opening?: Opening }) {
 
         {opening !== "board" && (
           <section className={s.sec}>
-            <h2>Seven searches where we sat above the big sites</h2>
+            <h2>Six searches where we sat above the big sites</h2>
             <Board />
           </section>
         )}
-        <p className={s.src}>Google India on the morning of 23 December 2026, with personalised results switched off. Rankings move through the day and change with the wording, so try them yourself. On the full name of the Spacetech festival, Skillbox was first and we were second. The BookMyShow link was for a different Bangalore night.</p>
+        <p className={s.src}>Google India on the morning of 23 December 2026, with personalised results switched off. Rankings move through the day and change with the wording, so try them yourself. On the full name of the Spacetech festival, Skillbox was first and we were second.</p>
 
         {opening !== "clock" && (
           <section className={s.sec}>
