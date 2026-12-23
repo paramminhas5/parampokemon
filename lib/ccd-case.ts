@@ -77,3 +77,21 @@ export const LOG: { d: string; h: string; p: string; n?: string }[] = [
 ];
 
 export const PARTS = ["The idea", "Brand and design", "The code", "Artist and event data", "Search", "Writing and marketing", "Booking and tickets", "The AI assistant app"];
+
+// What it solves. Every line was checked against the live page it links to on 23 Dec 2026, 07:25 IST. Screens are from the same visit.
+export const SOLVES: { img: string; alt: string; h: string; p: string; href: string; l: string }[] = [
+  { img: "artist", alt: "Kohra's page on Cats Can Dance, with a mix to play, the next show and a booking button", h: "An artist's music, shows and booking were in different places", p: "Every artist gets one page with all three. It fills itself in from the artist's own links, and every fact on it keeps its source.", href: "https://catscandance.com/artists", l: "Artists" },
+  { img: "afters", alt: "Four after parties listed under HUGEL's Delhi show, by time", h: "After parties are announced late and scattered", p: "Most go up in the last three days before a show. We list them under the show they belong to, and email you when a new one appears.", href: "https://catscandance.com/afters", l: "Afters" },
+  { img: "ai", alt: "Cats Can Dance answering a question about Bangalore inside an AI chat, with posters and ticket buttons", h: "Finding a night or an artist meant a lot of searching", p: "Ask in ChatGPT or another AI app and the answer comes from us, with ticket links. You can send a booking request from the same chat.", href: "https://catscandance.com/ai", l: "In AI apps" },
+  { img: "rewards", alt: "The points card, where a ticket from any seller earns 100 points", h: "Going out every week earned you nothing", p: "Add a ticket from any seller and it earns points. After four nights the fifth is on us, at one of our own.", href: "https://catscandance.com/rewards", l: "Points" },
+  { img: "school", alt: "Screens from CCD School, with lessons and drum pads", h: "Learning to DJ usually starts with buying gear", p: "CCD School is a free course that runs in the browser, with two decks and a mixer you can play on a laptop or a phone.", href: "https://catscandance.com/school", l: "School" },
+  { img: "data", alt: "A chart shaped like a record, showing which cities South Asian artists live in", h: "The scene was hard to look up in numbers", p: "We counted 14,438 listed gigs since 2023: when each city goes out, what a ticket costs and who gets booked. Anyone can use it.", href: "https://catscandance.com/data", l: "The data" },
+];
+
+// Work in progress on 23 Dec 2026. Speed: nights put up 12 to 21 Dec. Sri Lanka: count on its page.
+export const NOW: { h: string; p: string }[] = [
+  { h: "Getting nights up faster", p: "Between 12 and 21 December, 45% of the nights we put up were live within an hour of being public. I want that at 80%." },
+  { h: "Selling the ticket ourselves", p: "Tickets, and money for the bar added to them, are being tested on a private night before this opens to everyone." },
+  { h: "An Android app", p: "It is built and being tested on phones now. It goes to Google Play when it's good enough." },
+  { h: "Sri Lanka", p: "Its page went up on 23 December with 20 nights coming up." },
+];
