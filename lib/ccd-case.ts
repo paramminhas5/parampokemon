@@ -1,59 +1,66 @@
 // The Cats Can Dance case study at /work/cats-can-dance.
 // Every number has a source and a read date. Do not round up, do not add a claim without its proof. No em dashes.
 
-// Google Search Console, catscandance.com, web search, all countries, clicks per day. Read 23 Dec 2026, 06:47 IST.
-// 22 Sep to 21 Dec 2026, oldest first. Total 2,995.
-export const CLICKS: number[] = [
-  1,0,1,0,0,1,0,2,0, // 22 to 30 Sep
-  1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0, // Oct
-  0,0,0,0,0,0,1,0,0,0,0,0,2,4,3,1,11,7,18,23,33,34,48,58,77,96,101,86,95,136, // Nov
-  153,166,88,66,70,66,85,79,58,53,72,115,78,77,110,91,83,178,184,153,126, // 1 to 21 Dec
-];
-export const START = Date.UTC(2026, 8, 22);
-
-export const MARKS: { day: string; t: string }[] = [
-  { day: "2026-10-30", t: "First commit" },
-  { day: "2026-12-02", t: "Yussef Dayes night" },
-  { day: "2026-12-19", t: "184 clicks, best day" },
-];
-
 export type Serp = { q: string; img: string; w: number; h: number; line: string };
-// Google India, signed in with personalised results switched off (pws=0), 23 Dec 2026, about 01:30 IST.
+// Google India, signed in with personalised results switched off (pws=0), all read 23 Dec 2026, 08:12 to 08:16 IST.
+// Each one also read the same at 01:30 or 06:52 IST, except the first two, which were new at 08:12.
 export const SERPS: Serp[] = [
-  { q: "mrak bangalore", img: "/work/ccd-case/mrak.jpg", w: 720, h: 400, line: "Third link on the page, above Skillbox, which sells the tickets, and above BookMyShow." },
-  { q: "adam trigger buen delhi", img: "/work/ccd-case/adam.jpg", w: 720, h: 672, line: "First on the page, and the link inside Google's own AI answer. The sellers, Mepass and Skillbox, come after." },
-  { q: "yussef dayes mumbai", img: "/work/ccd-case/yussef.jpg", w: 720, h: 290, line: "First on the page, above the seller, three weeks after the show." },
-  { q: "khxdeej booking", img: "/work/ccd-case/khxdeej.jpg", w: 720, h: 267, line: "First for booking the artist, above her own Instagram, then Resident Advisor and Skillbox. Google's AI answer sends people to our page too." },
-  // Read 23 Dec 2026, 06:52 IST.
-  { q: "yanamaste india tour", img: "/work/ccd-case/yanamaste.jpg", w: 720, h: 424, line: "Second, one place above Bandsintown." },
+  // Boris Brejcha: two ads and Google's AI answer sit above the results.
+  { q: "spacetech arena bangalore", img: "/work/ccd-case/spacetech.jpg", w: 1120, h: 1072, line: "First on the page, above Google's own AI answer, which links to us, and above Skillbox, which sells the tickets." },
+  { q: "boris brejcha india tour 2026 delhi", img: "/work/ccd-case/boris.jpg", w: 1449, h: 532, line: "First result under the ads and Google's AI answer, above Bandsintown, Facebook and the artist's own website." },
+  { q: "mrak bangalore", img: "/work/ccd-case/mrak.jpg", w: 1120, h: 600, line: "Third link on the page, above Skillbox, which sells the tickets, and above BookMyShow." },
+  { q: "adam trigger buen delhi", img: "/work/ccd-case/adam.jpg", w: 1120, h: 1072, line: "First on the page, and the link inside Google's own AI answer. The sellers, Mepass and Skillbox, come after." },
+  { q: "yussef dayes mumbai", img: "/work/ccd-case/yussef.jpg", w: 1120, h: 402, line: "First on the page, above the seller, three weeks after the show. Google's AI answer links to us here too." },
+  { q: "khxdeej booking", img: "/work/ccd-case/khxdeej.jpg", w: 1120, h: 480, line: "First for booking the artist, above the artist's own Instagram, then Resident Advisor and Skillbox. Google's AI answer sends people to our page too." },
+  { q: "yanamaste india tour", img: "/work/ccd-case/yanamaste.jpg", w: 1120, h: 622, line: "Second, one place above Bandsintown." },
 ];
 
 // Sites found below us on the live searches above. Rating: Ahrefs domain rating, free tool, read 23 Dec 2026.
 // District (78) is left out because no search was found with us above it.
 export const ABOVE: { n: string; v: number; on?: string }[] = [
-  { n: "Bandsintown", v: 91, on: "yanamaste india tour" },
+  { n: "Bandsintown", v: 91, on: "yanamaste india tour, boris brejcha india tour 2026 delhi" },
   { n: "Resident Advisor", v: 87, on: "khxdeej booking" },
   { n: "BookMyShow", v: 82, on: "mrak bangalore" },
-  { n: "Skillbox", v: 69, on: "mrak bangalore, adam trigger buen delhi, khxdeej booking" },
+  { n: "Skillbox", v: 69, on: "spacetech arena bangalore, mrak bangalore, adam trigger buen delhi, khxdeej booking" },
   { n: "Cats Can Dance", v: 6 },
 ];
 
-// Google Search Console, 15 to 21 Nov against 15 to 21 Dec 2026. Read 23 Dec 2026, 06:50 IST.
-// "First page" is searches with an average position of 10.4 or better. Google lists 1,000 searches at most, and
-// December hit that limit, so 728 is a floor.
-export const MONTH: { l: string; a: string; b: string; w: number }[] = [
-  { l: "Clicks from Google in the week", a: "96", b: "925", w: 96 / 925 },
-  { l: "Times we were shown", a: "6,910", b: "99,873", w: 6910 / 99873 },
-  { l: "Pages that brought someone in", a: "54", b: "342", w: 54 / 342 },
-  { l: "Searches where we averaged the first page", a: "409", b: "728+", w: 409 / 728 },
+// Where we came on live Google India, 23 Dec 2026, and who was under us. Times are on SERPS above.
+export const BOARD: { q: string; at: string; under: string[] }[] = [
+  { q: "spacetech arena bangalore", at: "1st", under: ["Skillbox", "Mepass", "Fomo"] },
+  { q: "boris brejcha india tour 2026 delhi", at: "1st", under: ["Bandsintown", "Facebook", "the artist's own website"] },
+  { q: "khxdeej booking", at: "1st", under: ["Resident Advisor", "Skillbox", "the artist's own Instagram"] },
+  { q: "adam trigger buen delhi", at: "1st", under: ["Mepass", "Skillbox"] },
+  { q: "yussef dayes mumbai", at: "1st", under: ["the ticket seller"] },
+  { q: "yanamaste india tour", at: "2nd", under: ["Bandsintown"] },
+  { q: "mrak bangalore", at: "3rd", under: ["Skillbox", "BookMyShow"] },
 ];
 
-export const STATS = [
-  { n: "9x", l: "more clicks from Google in a month, 96 to 925 a week" },
-  { n: "728+", l: "searches where we averaged the first page in one week" },
-  { n: "735", l: "clicks from Google's AI answers" },
-  { n: "1,865", l: "artist pages live" },
+// From our page going up (published_at in the CCD database) to the end of its first day on Google, rounded up to whole days,
+// and the average position it had that day in Search Console. Search Console days run on Pacific time. Read 23 Dec 2026.
+// Spacetech 15 Dec 00:12 IST, 37 h, 3.3. Yussef Dayes 17 Nov 03:31, 34 h, 3.3. Yanamaste Bangalore 22 Nov 09:39, 52 h, 4.7.
+// Boris Brejcha Delhi 10 Dec 14:02, 96 h, 5.9. Adam Trigger Delhi 10 Dec 00:22, 205 h, 5.0.
+export const SPEED: { n: string; days: number; at: string }[] = [
+  { n: "Yussef Dayes, Mumbai", days: 2, at: "3rd" },
+  { n: "Spacetech, Bangalore", days: 2, at: "3rd" },
+  { n: "Yanamaste, Bangalore", days: 3, at: "5th" },
+  { n: "Boris Brejcha, Delhi", days: 4, at: "6th" },
+  { n: "Adam Trigger, Delhi", days: 9, at: "5th" },
 ];
+
+// Spacetech Festival Arena NYE. Listed: listed_at, the time on the gig calendar we read. Found: created_at. Live: published_at. All IST.
+export const RACE: { d: string; t: string; h: string }[] = [
+  { d: "14 Dec", t: "7:37 PM", h: "The show is listed" },
+  { d: "15 Dec", t: "12:04 AM", h: "My site finds it" },
+  { d: "15 Dec", t: "12:12 AM", h: "Our page is live" },
+  { d: "16 Dec", t: "Day 2", h: "It averages third on Google" },
+  { d: "23 Dec", t: "Day 8", h: "It is first, above the company selling the tickets" },
+];
+
+// Google Search Console, 15 to 21 Nov against 15 to 21 Dec 2026, all countries. Read 23 Dec 2026, 06:50 IST.
+// "First page" is an average position of 10.4 or better. Google lists 1,000 searches at most and December hit that limit, so 728 is a floor.
+// "Top three" is 3.4 or better, India only, seven days to 21 Dec, read 23 Dec 2026, 08:09 IST, also from a capped list.
+export const MONTH = { shownA: "6,910", shownB: "99,873", pageA: "409", pageB: "728", top3: "103" };
 
 // Vercel Web Analytics, page views, 18 to 22 Dec 2026 (UTC days).
 export const VIEWS = { all: 24907, india: 2595, china: 14618 };
@@ -66,14 +73,13 @@ export const MOVES: { h: string; p: string }[] = [
   { h: "Don't break what works", p: "The titles and pages that rank are locked. Every change is checked against the live site before it goes out." },
 ];
 
-export const LOG: { d: string; h: string; p: string; n?: string }[] = [
-  { d: "30 Oct", h: "I start again", p: "The earlier versions couldn't rank, because crawlers couldn't read the words on them. I rebuild the site on a plain stack that shows its words to everyone.", n: "0 clicks" },
-  { d: "5 Nov", h: "The first booking request comes in", p: "It arrives through an artist page six days after the first commit.", n: "0 clicks" },
-  { d: "17 Nov", h: "The first day in double figures", p: "Eleven people find us on Google in one day.", n: "11 clicks" },
-  { d: "1 Dec", h: "Two weeks later, 14 times as many", p: "People are searching for Yussef Dayes in Mumbai, and that week we average between first and second for his show.", n: "153 clicks" },
-  { d: "19 Dec", h: "The best day so far", p: "Google shows us 24,214 times in one day.", n: "184 clicks" },
-  { d: "20 Dec", h: "The Economic Times quotes us", p: "Satwik and I are quoted on Fred again..'s India tour and what it does for the artists who opened.", n: "153 clicks" },
-  { d: "23 Dec", h: "Cats Can Dance works inside AI assistants", p: "You can ask for a night or an artist in the chat and send a booking request from there. I built that too." },
+export const LOG: { d: string; h: string; p: string }[] = [
+  { d: "30 Oct", h: "I start again", p: "Search engines couldn't read the words on my earlier versions, so I rebuild the whole site on a plain stack that shows them to everyone." },
+  { d: "5 Nov", h: "The first booking request comes in", p: "Someone finds an artist on the site and asks to book them, six days after the first commit." },
+  { d: "18 Nov", h: "Third on Google for Yussef Dayes", p: "He is playing Mumbai on 2 December. Our page averages third the day after it goes up, and stays in the top five until the show." },
+  { d: "15 Dec", h: "Spacetech goes up in eight minutes", p: "The site finds the show just after midnight and the page is live eight minutes later. By the next day it averages third." },
+  { d: "20 Dec", h: "The Economic Times quotes us", p: "Satwik and I are quoted on Fred again..'s India tour and what it does for the artists who opened." },
+  { d: "23 Dec", h: "First on Google, and inside the AI apps", p: "Five searches put us first, above Skillbox, Bandsintown and Resident Advisor. The same week, you can ask for a night or an artist inside an AI assistant and book from there. I built that too." },
 ];
 
 export const PARTS = ["The idea", "Brand and design", "The code", "Artist and event data", "Search", "Writing and marketing", "Booking and tickets", "The AI assistant app"];
