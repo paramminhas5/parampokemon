@@ -4,7 +4,7 @@ import { CaseStudy, type CaseLook } from "@/components/case/CaseStudy";
 // Draft: noindex and unlinked until Param picks a look and approves the words.
 export const metadata: Metadata = {
   title: "Cats Can Dance case study: from nothing to outranking ticket sellers on Google",
-  description: "How Param Minhas took catscandance.com from no Google traffic to 876 clicks a week in 53 days, with the searches, the numbers and what he did differently.",
+  description: "How Param Minhas took catscandance.com from no Google traffic to 925 clicks a week in under eight weeks, with the searches, the numbers and what he did differently.",
   alternates: { canonical: "https://paramminhas.com/work/cats-can-dance" },
   robots: { index: false, follow: false },
 };

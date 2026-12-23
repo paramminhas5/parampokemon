@@ -7,7 +7,7 @@ import s from "./case.module.css";
 
 export type CaseLook = "a" | "b" | "c";
 const H1 = "A site I built on my own now outranks Skillbox and BookMyShow on some of India's show searches.";
-const LEAD = "Cats Can Dance is a music company I co-founded with Satwik Harisenani in Bengaluru. I designed, built and marketed the site myself, with no agency, no engineers and no ad spend. This is how it went from nothing on Google to 876 clicks a week in under eight weeks.";
+const LEAD = "Cats Can Dance is a music company I co-founded with Satwik Harisenani in Bengaluru. I designed, built and marketed the site myself, with no agency, no engineers and no ad spend. This is how it went from nothing on Google to 925 clicks a week in under eight weeks.";
 
 function Shot({ r, big }: { r: Serp; big?: boolean }) {
   return (
@@ -51,17 +51,18 @@ const Robots = () => {
   return (
     <section className={s.sec}>
       <h2>I threw out most of my own traffic</h2>
-      <p className={s.p}>In four days in December our dashboard counted 12,785 page views. When I split them by country, 5,317 came from China, nearly all of them one page per visitor with nothing sending them there. That is a robot copying the site. So I only count India, which left 1,926.</p>
-      <div className={s.split} role="img" aria-label="12,785 page views counted, 1,926 from India kept">
+      <p className={s.p}>In five days in December our dashboard counted 24,907 page views. When I split them by country, 14,618 came from China, nearly all of them one page per visitor with nothing sending them there. That is a robot copying the site. So I only count India, which left 2,595.</p>
+      <div className={s.split} role="img" aria-label="24,907 page views counted, 2,595 from India kept">
         <span style={{ width: p(VIEWS.india) }} className={s.keep} /><span style={{ width: p(VIEWS.china) }} className={s.bot} /><span style={{ flex: 1 }} className={s.rest} />
       </div>
       <ul className={s.key}>
-        <li><i className={s.keep} />India, the only part I count <b>1,926</b></li>
-        <li><i className={s.bot} />China, mostly a robot <b>5,317</b></li>
-        <li><i className={s.rest} />Everywhere else, left out too <b>5,542</b></li>
+        <li><i className={s.keep} />India, the only part I count <b>2,595</b></li>
+        <li><i className={s.bot} />China, mostly a robot <b>14,618</b></li>
+        <li><i className={s.rest} />Everywhere else, left out too <b>7,694</b></li>
       </ul>
-      <p className={s.p}>Two separate counters agree on the people. Google counted 2,544 clicks from India in the three months to 20 December, almost all of them after 22 November. From 22 November to 20 December our own analytics counted 2,535 visitors from India arriving from Google. Bots that collect pages to train AI have been told to stay out since November.</p>
-      <p className={s.src}>Sources: Vercel Web Analytics, 18 to 21 December 2026, and Google Search Console.</p>
+      <p className={s.p}>On 23 December we started blocking it. In the countries it mostly uses, a visit that looks like the robot now gets a page saying the data is available if you ask. Some of it still gets in from elsewhere, so I still count only India. Bots that collect pages to train AI have been told to stay out since November.</p>
+      <p className={s.p}>Two separate counters agree on the people. Google counted 2,644 clicks from India in the three months to 21 December, almost all of them after 22 November. From 22 November to 21 December our own analytics counted 2,812 visitors from India arriving from Google.</p>
+      <p className={s.src}>Sources: Vercel Web Analytics, 18 to 22 December 2026, and Google Search Console.</p>
     </section>
   );
 };
@@ -118,7 +119,7 @@ export function CaseStudy({ look }: { look: CaseLook }) {
       </nav>
       <main className={s.main}>
         {look === "a" && <>{head}<Curve tall /><Stats /><Proof /><Small /><Robots /><How /><Who /></>}
-        {look === "b" && <><div className={s.duo}>{head}<Shot r={SERPS[0]} big /></div><Proof skip={1} /><Small /><section className={s.sec}><h2>From nothing to 876 clicks a week</h2><Curve /><Stats /></section><Robots /><How /><Who /></>}
+        {look === "b" && <><div className={s.duo}>{head}<Shot r={SERPS[0]} big /></div><Proof skip={1} /><Small /><section className={s.sec}><h2>From nothing to 925 clicks a week</h2><Curve /><Stats /></section><Robots /><How /><Who /></>}
         {look === "c" && <>{head}<Log /><section className={s.sec}><h2>The whole climb</h2><Curve /><Stats /></section><Small /><Robots /><How /><Who /></>}
         <section className={s.sec} id="enquire">
           <h2>Want this for your brand?</h2>

@@ -42,8 +42,8 @@ export function Curve({ tall = false }: { tall?: boolean }) {
         })}
         {at !== null && <i className={s.dot} style={{ left: `${(x(at) / W) * 100}%`, top: `${(y(CLICKS[at]) / H) * 100}%` }} />}
       </div>
-      <div className={s.xaxis}><span>21 Sep</span><span>21 Oct</span><span>20 Nov</span><span>20 Dec</span></div>
-      <p className={s.src}>Source: Google Search Console, 21 September to 20 December 2026. A click is only counted when someone picks us on Google, so page-copying robots don&apos;t show up here.</p>
+      <div className={s.xaxis}><span>22 Sep</span><span>22 Oct</span><span>21 Nov</span><span>21 Dec</span></div>
+      <p className={s.src}>Source: Google Search Console, 22 September to 21 December 2026. A click is only counted when someone picks us on Google, so page-copying robots don&apos;t show up here.</p>
     </figure>
   );
 }

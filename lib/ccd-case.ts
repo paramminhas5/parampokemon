@@ -1,15 +1,15 @@
 // The Cats Can Dance case study at /work/cats-can-dance.
 // Every number has a source and a read date. Do not round up, do not add a claim without its proof. No em dashes.
 
-// Google Search Console, catscandance.com, web search, all countries, clicks per day. Read 23 Dec 2026, 01:26 IST.
-// 21 Sep to 20 Dec 2026, oldest first.
+// Google Search Console, catscandance.com, web search, all countries, clicks per day. Read 23 Dec 2026, 06:47 IST.
+// 22 Sep to 21 Dec 2026, oldest first. Total 2,995.
 export const CLICKS: number[] = [
-  0,1,0,1,0,0,1,0,2,0, // 21 to 30 Sep
+  1,0,1,0,0,1,0,2,0, // 22 to 30 Sep
   1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0, // Oct
   0,0,0,0,0,0,1,0,0,0,0,0,2,4,3,1,11,7,18,23,33,34,48,58,77,96,101,86,95,136, // Nov
-  153,166,88,66,70,66,85,79,58,53,72,115,78,77,110,91,83,178,184,153, // 1 to 20 Dec
+  153,166,88,66,70,66,85,79,58,53,72,115,78,77,110,91,83,178,184,153,126, // 1 to 21 Dec
 ];
-export const START = Date.UTC(2026, 8, 21);
+export const START = Date.UTC(2026, 8, 22);
 
 export const MARKS: { day: string; t: string }[] = [
   { day: "2026-10-30", t: "First commit" },
@@ -35,14 +35,14 @@ export const DR = [
 ];
 
 export const STATS = [
-  { n: "9x", l: "more clicks from Google in four weeks, 96 to 876 a week" },
-  { n: "279K", l: "times shown on Google in three months" },
-  { n: "695", l: "clicks from Google's AI answers" },
-  { n: "1,841", l: "artist pages live" },
+  { n: "9x", l: "more clicks from Google in a month, 96 to 925 a week" },
+  { n: "294K", l: "times shown on Google in three months" },
+  { n: "735", l: "clicks from Google's AI answers" },
+  { n: "1,865", l: "artist pages live" },
 ];
 
-// Vercel Web Analytics, page views, 18 to 21 Dec 2026.
-export const VIEWS = { all: 12785, india: 1926, china: 5317 };
+// Vercel Web Analytics, page views, 18 to 22 Dec 2026 (UTC days).
+export const VIEWS = { all: 24907, india: 2595, china: 14618 };
 
 export const MOVES: { h: string; p: string }[] = [
   { h: "Go where the ticket sellers don't", p: "Sellers have a page for the show. The after party, the artist and how to book them were mostly left alone. I started there, because a small site can win a search that nobody is looking after." },
