@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { CaseStudy } from "@/components/case/CaseStudy";
 
 const SHARE = {
-  title: "Eight days after I put this page up, it sat above the company selling the tickets",
-  description: "How I got catscandance.com to first on Google, above Skillbox, Bandsintown and Resident Advisor.",
+  title: "First on Google, above the companies selling the tickets",
+  description: "How I built catscandance.com, with the live results and how fast they came.",
   images: [{ url: "https://paramminhas.com/work/ccd-case/share.png", width: 1200, height: 630, alt: "Google results for spacetech arena bangalore, with catscandance.com first and Skillbox under it" }],
 };
 

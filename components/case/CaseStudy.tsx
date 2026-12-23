@@ -1,35 +1,25 @@
 import Link from "next/link";
-import { ABOVE, BOARD, LOG, MONTH, MOVES, NOW, PARTS, RACE, SERPS, SOLVES, SPEED, VIEWS, type Serp } from "@/lib/ccd-case";
+import { ABOVE, LOG, MONTH, MOVES, NOW, PARTS, RACE, SOLVES, SPEED, VIEWS, WINS } from "@/lib/ccd-case";
 import { EnquiryForm } from "@/components/work/EnquiryForm";
 import w from "@/components/work/work.module.css";
 import { archivo } from "./font";
 import s from "./case.module.css";
 
-export type Opening = "page" | "board" | "clock";
-
 const google = (q: string) => `https://www.google.co.in/search?q=${encodeURIComponent(q)}&gl=in&pws=0`;
 
-function Shot({ r }: { r: Serp }) {
-  return (
-    <figure className={s.serp}>
-      <a href={google(r.q)} target="_blank" rel="noopener" className={s.q}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
-        <span>{r.q}</span><small>Search it</small>
-      </a>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={r.img} width={r.w} height={r.h} alt={`Google India results for ${r.q}. ${r.line}`} />
-      <figcaption>{r.line}</figcaption>
-    </figure>
-  );
-}
-
-const Board = () => (
-  <ol className={s.board}>
-    {BOARD.map((b) => (
-      <li key={b.q}>
-        <b>{b.at}</b>
-        <a href={google(b.q)} target="_blank" rel="noopener">{b.q}</a>
-        <span>above {b.under.map((u, i) => <span key={u}>{i > 0 && (i === b.under.length - 1 ? " and " : ", ")}<strong>{u}</strong></span>)}</span>
+const Wins = () => (
+  <ol className={s.wins}>
+    {WINS.map((x, i) => (
+      <li key={x.q}>
+        <div className={s.win}>
+          <b>{x.at}</b>
+          <h2>{x.q}</h2>
+          <p>Above {x.under.map((u, n) => <span key={u}>{n > 0 && (n === x.under.length - 1 ? " and " : ", ")}<strong>{u}</strong></span>)}.</p>
+          <p>{x.days && <>Our page was {x.days} days old. </>}{x.note}</p>
+          <a href={google(x.q)} target="_blank" rel="noopener">Search it yourself</a>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={x.img} width={x.w} height={x.h} alt={`Google India results for ${x.q}, with catscandance.com ${x.at}, above ${x.under.join(", ")}`} loading={i ? "lazy" : "eager"} />
       </li>
     ))}
   </ol>
@@ -39,64 +29,27 @@ const Race = () => (
   <ol className={s.race}>{RACE.map((r) => <li key={r.t}><small>{r.d}</small><b>{r.t}</b><span>{r.h}</span></li>)}</ol>
 );
 
-const WHO = "Cats Can Dance is the music company I co-founded with Satwik Harisenani. I built the whole product myself, from the idea to the code, with no agency, no engineers and no ad spend. This version started on 30 October 2026.";
-
-function Hero({ opening }: { opening: Opening }) {
-  if (opening === "board") {
-    return (
-      <header className={s.hero}>
-        <h1>First on Google, above the companies selling the tickets.</h1>
-        <p className={s.lead}>{WHO}</p>
-        <Board />
-      </header>
-    );
-  }
-  if (opening === "clock") {
-    return (
-      <header className={s.hero}>
-        <h1>{"Listed at 7:37\u00a0PM. On my site by 12:12\u00a0AM. First on Google in eight days."}</h1>
-        <Race />
-        <p className={s.lead}>{WHO}</p>
-      </header>
-    );
-  }
+export function CaseStudy() {
   return (
-    <header className={`${s.hero} ${s.heroPage}`}>
-      <div>
-        <h1>Eight days after I put this page up, it sat above the company selling the tickets.</h1>
-        <p className={s.lead}>{WHO}</p>
-      </div>
-      <div className={s.marked}><Shot r={SERPS[0]} /></div>
-    </header>
-  );
-}
-
-export function CaseStudy({ opening = "page" }: { opening?: Opening }) {
-  return (
-    <div className={`${w.page} ${opening === "page" ? w.light : w.dark} ${archivo.variable} ${s.root} ${s[`t_${opening}`]}`}>
+    <div className={`${w.page} ${w.light} ${archivo.variable} ${s.root}`}>
       <nav className={w.nav}>
         <Link href="/work" className={w.navLink}>← Work</Link>
         <a href="https://catscandance.com" target="_blank" rel="noopener" className={w.navLink}>See the site</a>
         <a href="#enquire" className={w.navCta}>Hire me</a>
       </nav>
       <main className={s.main}>
-        <Hero opening={opening} />
-
-        {opening !== "board" && (
-          <section className={s.sec}>
-            <h2>Six searches where we sat above the big sites</h2>
-            <Board />
-          </section>
-        )}
+        <header className={s.hero}>
+          <h1>First on Google, above the companies selling the tickets.</h1>
+          <p className={s.lead}>Cats Can Dance is the music company I co-founded with Satwik Harisenani. I built the whole product myself, from the idea to the code, with no agency, no engineers and no ad spend. This version started on 30 October 2026.</p>
+        </header>
+        <Wins />
         <p className={s.src}>Google India on the morning of 23 December 2026, with personalised results switched off. Rankings move through the day and change with the wording, so try them yourself. On the full name of the Spacetech festival, Skillbox was first and we were second.</p>
 
-        {opening !== "clock" && (
-          <section className={s.sec}>
-            <h2>How one show got there</h2>
-            <p className={s.p}>Spacetech Festival Arena, New Year&apos;s Eve in Bangalore. Skillbox sells the tickets.</p>
-            <Race />
-          </section>
-        )}
+        <section className={s.sec}>
+          <h2>How one show got there</h2>
+          <p className={s.p}>Spacetech Festival Arena, New Year&apos;s Eve in Bangalore. Skillbox sells the tickets.</p>
+          <Race />
+        </section>
 
         <section className={s.sec}>
           <h2>How fast each page got there</h2>
@@ -110,15 +63,10 @@ export function CaseStudy({ opening = "page" }: { opening?: Opening }) {
         </section>
 
         <section className={s.sec}>
-          <h2>The results, as Google showed them</h2>
-          <div className={s.serps}>{SERPS.slice(opening === "page" ? 1 : 0).map((r) => <Shot key={r.q} r={r} />)}</div>
-        </section>
-
-        <section className={s.sec}>
           <h2>A 6 beating a 91</h2>
           <p className={s.p}>Ahrefs scores how strong a website is from 0 to 100, mostly by who links to it. Cats Can Dance is a 6. These are the sites it sat above, because it had the better page for that question.</p>
           <div className={s.bars}>
-            {ABOVE.map((d) => <div key={d.n} className={d.on ? undefined : s.us}><span>{d.n}</span><i><u style={{ width: `${d.v}%` }} /></i><b>{d.v}</b></div>)}
+            {ABOVE.map((d) => <div key={d.n} className={d.n === "Cats Can Dance" ? s.us : undefined}><span>{d.n}</span><i><u style={{ width: `${d.v}%` }} /></i><b>{d.v}</b></div>)}
           </div>
           <p className={s.src}>Ahrefs domain rating, 23 December 2026. All of them are still far bigger overall. I haven&apos;t found a search where we beat District yet, and that is next.</p>
         </section>

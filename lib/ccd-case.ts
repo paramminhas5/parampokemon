@@ -1,37 +1,27 @@
 // The Cats Can Dance case study at /work/cats-can-dance.
 // Every number has a source and a read date. Do not round up, do not add a claim without its proof. No em dashes.
 
-export type Serp = { q: string; img: string; w: number; h: number; line: string };
 // Google India, signed in with personalised results switched off (pws=0), all read 23 Dec 2026, 08:12 to 08:16 IST.
-// Each one also read the same at 01:30 or 06:52 IST, except the first two, which were new at 08:12.
-export const SERPS: Serp[] = [
-  // Boris Brejcha: two ads and Google's AI answer sit above the results.
-  { q: "spacetech arena bangalore", img: "/work/ccd-case/spacetech.jpg", w: 1120, h: 1072, line: "First on the page, above Google's own AI answer, which links to us, and above Skillbox, which sells the tickets." },
-  { q: "boris brejcha india tour 2026 delhi", img: "/work/ccd-case/boris.jpg", w: 1449, h: 532, line: "First result under the ads and Google's AI answer, above Bandsintown, Facebook and the artist's own website." },
-  { q: "adam trigger buen delhi", img: "/work/ccd-case/adam.jpg", w: 1120, h: 1072, line: "First on the page, and the link inside Google's own AI answer. The sellers, Mepass and Skillbox, come after." },
-  { q: "yussef dayes mumbai", img: "/work/ccd-case/yussef.jpg", w: 1120, h: 402, line: "First on the page, above the seller, three weeks after the show. Google's AI answer links to us here too." },
-  { q: "khxdeej booking", img: "/work/ccd-case/khxdeej.jpg", w: 1120, h: 480, line: "First for booking the artist, above the artist's own Instagram, then Resident Advisor and Skillbox. Google's AI answer sends people to our page too." },
-  { q: "yanamaste india tour", img: "/work/ccd-case/yanamaste.jpg", w: 1120, h: 622, line: "Second, one place above Bandsintown." },
+// `days` is how old our page was that day (published_at). Khxdeej's page has no clean publish date, so it has none.
+// Boris Brejcha: two ads and Google's AI answer sit above the results.
+export type Win = { q: string; at: string; under: string[]; days?: number; note: string; img: string; w: number; h: number };
+export const WINS: Win[] = [
+  { q: "spacetech arena bangalore", at: "1st", under: ["Skillbox", "Mepass", "Fomo"], days: 8, note: "Skillbox sells the tickets. We sit above Google's own AI answer too, and it links to us.", img: "/work/ccd-case/spacetech.jpg", w: 1120, h: 1072 },
+  { q: "boris brejcha india tour 2026 delhi", at: "1st", under: ["Bandsintown", "Facebook", "the artist's own website"], days: 13, note: "The first result under the ads and Google's AI answer.", img: "/work/ccd-case/boris.jpg", w: 1449, h: 532 },
+  { q: "khxdeej booking", at: "1st", under: ["Resident Advisor", "Skillbox", "the artist's own Instagram"], note: "Anyone searching to book this artist meets our page first.", img: "/work/ccd-case/khxdeej.jpg", w: 1120, h: 480 },
+  { q: "adam trigger buen delhi", at: "1st", under: ["Mepass", "Skillbox"], days: 13, note: "Both of them sell the tickets. Google's AI answer links to us.", img: "/work/ccd-case/adam.jpg", w: 1120, h: 1072 },
+  { q: "yussef dayes mumbai", at: "1st", under: ["the ticket seller"], days: 36, note: "Still first three weeks after the show, and linked in Google's AI answer.", img: "/work/ccd-case/yussef.jpg", w: 1120, h: 402 },
+  { q: "yanamaste india tour", at: "2nd", under: ["Bandsintown"], days: 31, note: "One place above Bandsintown.", img: "/work/ccd-case/yanamaste.jpg", w: 1120, h: 622 },
 ];
 
-// Sites found below us on the live searches above. Rating: Ahrefs domain rating, free tool, read 23 Dec 2026.
+// Sites found below us on the live searches in WINS. Rating: Ahrefs domain rating, free tool, read 23 Dec 2026.
 // BookMyShow (82) is left out: "mrak bangalore" was our only one and it flipped at 08:20 IST on 23 Dec.
 // District (78) is left out because no search was found with us above it.
-export const ABOVE: { n: string; v: number; on?: string }[] = [
-  { n: "Bandsintown", v: 91, on: "yanamaste india tour, boris brejcha india tour 2026 delhi" },
-  { n: "Resident Advisor", v: 87, on: "khxdeej booking" },
-  { n: "Skillbox", v: 69, on: "spacetech arena bangalore, adam trigger buen delhi, khxdeej booking" },
+export const ABOVE: { n: string; v: number }[] = [
+  { n: "Bandsintown", v: 91 },
+  { n: "Resident Advisor", v: 87 },
+  { n: "Skillbox", v: 69 },
   { n: "Cats Can Dance", v: 6 },
-];
-
-// Where we came on live Google India, 23 Dec 2026, and who was under us. Times are on SERPS above.
-export const BOARD: { q: string; at: string; under: string[] }[] = [
-  { q: "spacetech arena bangalore", at: "1st", under: ["Skillbox", "Mepass", "Fomo"] },
-  { q: "boris brejcha india tour 2026 delhi", at: "1st", under: ["Bandsintown", "Facebook", "the artist's own website"] },
-  { q: "khxdeej booking", at: "1st", under: ["Resident Advisor", "Skillbox", "the artist's own Instagram"] },
-  { q: "adam trigger buen delhi", at: "1st", under: ["Mepass", "Skillbox"] },
-  { q: "yussef dayes mumbai", at: "1st", under: ["the ticket seller"] },
-  { q: "yanamaste india tour", at: "2nd", under: ["Bandsintown"] },
 ];
 
 // From our page going up (published_at in the CCD database) to the end of its first day on Google, rounded up to whole days,
