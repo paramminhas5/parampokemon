@@ -42,8 +42,9 @@
 .serpBig { margin-top: 20px; }
 
 .bars { display: grid; gap: 12px; margin-top: 8px; max-width: 760px; }
-.bars div { display: grid; grid-template-columns: 124px 1fr 30px; gap: 10px; align-items: center; font-size: 15px; }
+.bars div { display: grid; grid-template-columns: 134px 1fr 30px; gap: 10px; align-items: center; font-size: 15px; }
 .bars i { display: block; height: 14px; }
+.bars small { grid-column: 2 / 4; font-size: 13px; color: var(--muted); margin-top: -6px; }
 .bars u { display: block; height: 100%; background: var(--quiet); border-radius: 0 4px 4px 0; }
 .bars b { text-align: right; font-variant-numeric: tabular-nums; }
 .bars .us { font-weight: 800; }
@@ -72,10 +73,23 @@
 .logD { display: flex; align-items: baseline; gap: 12px; }
 .logD b { font-size: 34px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
 .logD span { font-size: 15px; color: var(--us); font-weight: 700; }
-.log img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 10px; border: 1px solid var(--line); margin-top: 14px; }
+
+.h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin: 44px 0 4px; }
+.month { display: grid; gap: 26px 40px; margin-top: 18px; }
+.month p { font-size: 16px; font-weight: 700; margin: 0 0 10px; }
+.month span { position: relative; display: flex; align-items: baseline; gap: 10px; padding: 0 0 12px; margin-bottom: 10px; }
+.month i { position: absolute; left: 0; bottom: 0; width: 100%; height: 6px; border-radius: 0 3px 3px 0; background: var(--quiet); }
+.month b { font-size: 22px; line-height: 1; font-variant-numeric: tabular-nums; }
+.month em { font-style: normal; font-size: 13px; color: var(--muted); }
+.month .now i { background: var(--us); }
+.month .now b { font-size: 32px; }
+.parts { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.parts li { padding: 13px 0; border-top: 1px solid var(--line); font-size: clamp(16px, 2vw, 20px); font-weight: 800; letter-spacing: -0.01em; }
 
 @media (min-width: 760px) {
   .stats { grid-template-columns: repeat(4, 1fr); }
+  .month { grid-template-columns: 1fr 1fr; }
+  .parts { grid-template-columns: repeat(4, 1fr); }
   .serps { columns: 2; column-gap: 24px; }
   .moves li { display: grid; grid-template-columns: 300px 1fr; gap: 28px; }
   .log li { grid-template-columns: 240px 1fr; gap: 28px; padding: 34px 0; }

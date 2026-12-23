@@ -7,9 +7,9 @@ const DAY = 864e5;
 const fmt = (i: number) => new Date(START + i * DAY).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
 // Clicks from Google per day. One series, one axis, hover or drag to read any day.
-export function Curve({ tall = false }: { tall?: boolean }) {
+export function Curve() {
   const [at, setAt] = useState<number | null>(null);
-  const W = 1000, H = tall ? 460 : 340, B = 34, T = 34, max = 200;
+  const W = 1000, H = 400, B = 34, T = 34, max = 200;
   const x = (i: number) => (i / (CLICKS.length - 1)) * W;
   const y = (v: number) => H - B - (v / max) * (H - B - T);
   const line = CLICKS.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");

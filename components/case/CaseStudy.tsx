@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { DR, LOG, MOVES, SERPS, STATS, VIEWS, type Serp } from "@/lib/ccd-case";
+import { ABOVE, LOG, MONTH, MOVES, PARTS, SERPS, STATS, VIEWS, type Serp } from "@/lib/ccd-case";
 import { EnquiryForm } from "@/components/work/EnquiryForm";
 import w from "@/components/work/work.module.css";
 import { Curve } from "./Curve";
 import s from "./case.module.css";
 
-export type CaseLook = "a" | "b" | "c";
-const H1 = "A site I built on my own now outranks Skillbox and BookMyShow on some of India's show searches.";
-const LEAD = "Cats Can Dance is a music company I co-founded with Satwik Harisenani in Bengaluru. I designed, built and marketed the site myself, with no agency, no engineers and no ad spend. This is how it went from nothing on Google to 925 clicks a week in under eight weeks.";
+const H1 = "A site I built on my own now outranks Skillbox, BookMyShow and Resident Advisor on some of India's music searches.";
+const LEAD = "Cats Can Dance is a music company I co-founded with Satwik Harisenani in Bengaluru. Every part of the product is my work, from the idea to the build, with no agency, no engineers and no ad spend. This is how it went from nothing on Google to 925 clicks a week in under eight weeks.";
 
 function Shot({ r, big }: { r: Serp; big?: boolean }) {
   return (
@@ -27,22 +26,40 @@ const Stats = () => (
   <div className={s.stats}>{STATS.map((x) => <div key={x.n}><b>{x.n}</b><span>{x.l}</span></div>)}</div>
 );
 
-const Proof = ({ skip = 0 }: { skip?: number }) => (
+const Proof = () => (
   <section className={s.sec}>
-    <h2>{skip ? "Three more, taken the same night" : "The searches, as Google showed them"}</h2>
-    <div className={s.serps}>{SERPS.slice(skip).map((r) => <Shot key={r.q} r={r} />)}</div>
+    <h2>Four more, exactly as Google showed them</h2>
+    <div className={s.serps}>{SERPS.slice(1).map((r) => <Shot key={r.q} r={r} />)}</div>
     <p className={s.src}>Google India on 23 December 2026, with personalised results switched off. Rankings move every day, so search them yourself. On the MRAK search District was above us with its Goa show, and the BookMyShow link was for a different Bangalore night.</p>
   </section>
 );
 
-const Small = () => (
+const Above = () => (
   <section className={s.sec}>
-    <h2>We are the smallest of the four</h2>
-    <p className={s.p}>Ahrefs scores how strong a website is from 0 to 100, mostly by who links to it. A new site at 6 is not supposed to sit above one at 82, so every one of those results had to be won with a better page.</p>
+    <h2>The sites we were above</h2>
+    <p className={s.p}>Ahrefs scores how strong a website is from 0 to 100, mostly by who links to it. We are a 6. On each of these searches we sat above a site many times stronger, because we had the better page for that question.</p>
     <div className={s.bars}>
-      {DR.map((d) => <div key={d.n} className={d.us ? s.us : undefined}><span>{d.n}</span><i><u style={{ width: `${d.v}%` }} /></i><b>{d.v}</b></div>)}
+      {ABOVE.map((d) => <div key={d.n} className={d.on ? undefined : s.us}><span>{d.n}</span><i><u style={{ width: `${d.v}%` }} /></i><b>{d.v}</b>{d.on && <small>{d.on}</small>}</div>)}
     </div>
-    <p className={s.src}>Source: Ahrefs domain rating, 23 December 2026.</p>
+    <p className={s.src}>Ratings from Ahrefs, 23 December 2026. All of them are still far bigger than us overall, and I haven&apos;t found a search where we beat District yet.</p>
+  </section>
+);
+
+const Climb = () => (
+  <section className={s.sec}>
+    <h2>From nothing to 925 clicks a week</h2>
+    <Curve />
+    <h3 className={s.h3}>The same week, one month apart</h3>
+    <div className={s.month}>
+      {MONTH.map((m) => (
+        <div key={m.l}>
+          <p>{m.l}</p>
+          <span className={s.then}><i style={{ width: `${m.w * 100}%` }} /><b>{m.a}</b><em>15 to 21 Nov</em></span>
+          <span className={s.now}><i /><b>{m.b}</b><em>15 to 21 Dec</em></span>
+        </div>
+      ))}
+    </div>
+    <p className={s.src}>Source: Google Search Console. Google lists 1,000 searches at most and December reached that limit, so the real first page number is higher than 728.</p>
   </section>
 );
 
@@ -77,32 +94,29 @@ const How = () => (
 const Who = () => (
   <section className={s.sec}>
     <h2>Who did what</h2>
-    <p className={s.p}>The product, design, code, data, search and marketing are my work, done with AI tools I direct and check. Satwik is my co-founder. Tarang joined in December and looks after bookings.</p>
+    <p className={s.p}>All of these are me, done with AI tools I direct and check.</p>
+    <ul className={s.parts}>{PARTS.map((p) => <li key={p}>{p}</li>)}</ul>
+    <p className={s.p}>Satwik is my co-founder. Tarang joined in December and looks after bookings.</p>
     <p className={s.p}>It is still early. Google shows us far more often than people pick us, and on the biggest tours we are around ninth. That is what I am working on now.</p>
     <a className={s.press} href="https://economictimes.indiatimes.com/industry/media/entertainment/fred-agains-india-tour-puts-indian-electronic-music-on-the-global-stage/articleshow/136890039.cms" target="_blank" rel="noopener"><b>The Economic Times</b><span>Quoted Satwik and me on Fred again..&apos;s India tour, 20 December 2026 ↗</span></a>
   </section>
 );
 
-function Log() {
-  return (
-    <section className={s.sec}>
-      <ol className={s.log}>
-        {LOG.map((e) => (
-          <li key={e.d}>
-            <div className={s.logD}><b>{e.d}</b>{e.n && <span>{e.n}</span>}</div>
-            <div className={s.logB}>
-              <h3>{e.h}</h3><p>{e.p}</p>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {e.img && <img src={e.img} alt={e.alt} loading="lazy" />}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
+const Log = () => (
+  <section className={s.sec}>
+    <h2>Day by day</h2>
+    <ol className={s.log}>
+      {LOG.map((e) => (
+        <li key={e.d}>
+          <div className={s.logD}><b>{e.d}</b>{e.n && <span>{e.n}</span>}</div>
+          <div><h3>{e.h}</h3><p>{e.p}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+);
 
-export function CaseStudy({ look }: { look: CaseLook }) {
+export function CaseStudy() {
   const head = (
     <header className={s.head}>
       <div className={s.kicker}>Case study · Cats Can Dance · 30 Oct to 23 Dec 2026</div>
@@ -118,9 +132,15 @@ export function CaseStudy({ look }: { look: CaseLook }) {
         <a href="#enquire" className={w.navCta}>Hire me</a>
       </nav>
       <main className={s.main}>
-        {look === "a" && <>{head}<Curve tall /><Stats /><Proof /><Small /><Robots /><How /><Who /></>}
-        {look === "b" && <><div className={s.duo}>{head}<Shot r={SERPS[0]} big /></div><Proof skip={1} /><Small /><section className={s.sec}><h2>From nothing to 925 clicks a week</h2><Curve /><Stats /></section><Robots /><How /><Who /></>}
-        {look === "c" && <>{head}<Log /><section className={s.sec}><h2>The whole climb</h2><Curve /><Stats /></section><Small /><Robots /><How /><Who /></>}
+        <div className={s.duo}>{head}<Shot r={SERPS[0]} big /></div>
+        <Stats />
+        <Proof />
+        <Above />
+        <Climb />
+        <Log />
+        <Robots />
+        <How />
+        <Who />
         <section className={s.sec} id="enquire">
           <h2>Want this for your brand?</h2>
           <p className={s.p}>Tell me what you sell and who you are up against. It comes straight to my inbox and I reply myself.</p>

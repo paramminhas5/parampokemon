@@ -23,20 +23,34 @@ export const SERPS: Serp[] = [
   { q: "mrak bangalore", img: "/work/ccd-case/mrak.jpg", w: 720, h: 400, line: "Third link on the page, above Skillbox, which sells the tickets, and above BookMyShow." },
   { q: "adam trigger buen delhi", img: "/work/ccd-case/adam.jpg", w: 720, h: 672, line: "First on the page, and the link inside Google's own AI answer. The sellers, Mepass and Skillbox, come after." },
   { q: "yussef dayes mumbai", img: "/work/ccd-case/yussef.jpg", w: 720, h: 290, line: "First on the page, above the seller, three weeks after the show." },
-  { q: "khxdeej booking", img: "/work/ccd-case/khxdeej.jpg", w: 720, h: 267, line: "First for booking the artist, above her own Instagram." },
+  { q: "khxdeej booking", img: "/work/ccd-case/khxdeej.jpg", w: 720, h: 267, line: "First for booking the artist, above her own Instagram, then Resident Advisor and Skillbox. Google's AI answer sends people to our page too." },
+  // Read 23 Dec 2026, 06:52 IST.
+  { q: "yanamaste india tour", img: "/work/ccd-case/yanamaste.jpg", w: 720, h: 424, line: "Second, one place above Bandsintown." },
 ];
 
-// Ahrefs domain rating, free tool, read 23 Dec 2026.
-export const DR = [
-  { n: "BookMyShow", v: 82 },
-  { n: "District", v: 78 },
-  { n: "Skillbox", v: 69 },
-  { n: "Cats Can Dance", v: 6, us: true },
+// Sites found below us on the live searches above. Rating: Ahrefs domain rating, free tool, read 23 Dec 2026.
+// District (78) is left out because no search was found with us above it.
+export const ABOVE: { n: string; v: number; on?: string }[] = [
+  { n: "Bandsintown", v: 91, on: "yanamaste india tour" },
+  { n: "Resident Advisor", v: 87, on: "khxdeej booking" },
+  { n: "BookMyShow", v: 82, on: "mrak bangalore" },
+  { n: "Skillbox", v: 69, on: "mrak bangalore, adam trigger buen delhi, khxdeej booking" },
+  { n: "Cats Can Dance", v: 6 },
+];
+
+// Google Search Console, 15 to 21 Nov against 15 to 21 Dec 2026. Read 23 Dec 2026, 06:50 IST.
+// "First page" is searches with an average position of 10.4 or better. Google lists 1,000 searches at most, and
+// December hit that limit, so 728 is a floor.
+export const MONTH: { l: string; a: string; b: string; w: number }[] = [
+  { l: "Clicks from Google in the week", a: "96", b: "925", w: 96 / 925 },
+  { l: "Times we were shown", a: "6,910", b: "99,873", w: 6910 / 99873 },
+  { l: "Pages that brought someone in", a: "54", b: "342", w: 54 / 342 },
+  { l: "Searches where we averaged the first page", a: "409", b: "728+", w: 409 / 728 },
 ];
 
 export const STATS = [
   { n: "9x", l: "more clicks from Google in a month, 96 to 925 a week" },
-  { n: "294K", l: "times shown on Google in three months" },
+  { n: "728+", l: "searches where we averaged the first page in one week" },
   { n: "735", l: "clicks from Google's AI answers" },
   { n: "1,865", l: "artist pages live" },
 ];
@@ -52,12 +66,14 @@ export const MOVES: { h: string; p: string }[] = [
   { h: "Don't break what works", p: "The titles and pages that rank are locked. Every change is checked against the live site before it goes out." },
 ];
 
-export const LOG: { d: string; h: string; p: string; n?: string; img?: string; alt?: string }[] = [
-  { d: "30 Oct", h: "I start again", p: "The earlier versions couldn't rank, because crawlers couldn't read the words on them. I rebuild the site on a plain stack that shows its words to everyone.", n: "0 clicks a day" },
-  { d: "5 Nov", h: "The first booking request comes in", p: "It arrives through an artist page six days after the first commit.", n: "0 clicks a day" },
-  { d: "19 Nov", h: "Google starts to trust it", p: "Search clicks reach double figures and stay there.", n: "18 clicks a day" },
-  { d: "2 Dec", h: "Yussef Dayes plays Mumbai", p: "Google sends 166 clicks in one day, the most so far.", n: "166 clicks a day", img: "/work/ccd-case/yussef.jpg", alt: "Google India result for yussef dayes mumbai with Cats Can Dance first" },
-  { d: "19 Dec", h: "The best day so far", p: "Cats Can Dance is shown 24,214 times on Google in one day.", n: "184 clicks a day" },
-  { d: "20 Dec", h: "The Economic Times quotes us", p: "Satwik and I are quoted on Fred again..'s India tour and what it does for the artists who opened.", n: "153 clicks a day" },
-  { d: "23 Dec", h: "Above Skillbox and BookMyShow", p: "I search for MRAK in Bangalore and we are above both of them.", img: "/work/ccd-case/mrak.jpg", alt: "Google India results for mrak bangalore: Cats Can Dance, then Skillbox, then BookMyShow" },
+export const LOG: { d: string; h: string; p: string; n?: string }[] = [
+  { d: "30 Oct", h: "I start again", p: "The earlier versions couldn't rank, because crawlers couldn't read the words on them. I rebuild the site on a plain stack that shows its words to everyone.", n: "0 clicks" },
+  { d: "5 Nov", h: "The first booking request comes in", p: "It arrives through an artist page six days after the first commit.", n: "0 clicks" },
+  { d: "17 Nov", h: "The first day in double figures", p: "Eleven people find us on Google in one day.", n: "11 clicks" },
+  { d: "1 Dec", h: "Two weeks later, 14 times as many", p: "People are searching for Yussef Dayes in Mumbai, and that week we average between first and second for his show.", n: "153 clicks" },
+  { d: "19 Dec", h: "The best day so far", p: "Google shows us 24,214 times in one day.", n: "184 clicks" },
+  { d: "20 Dec", h: "The Economic Times quotes us", p: "Satwik and I are quoted on Fred again..'s India tour and what it does for the artists who opened.", n: "153 clicks" },
+  { d: "23 Dec", h: "Cats Can Dance works inside AI assistants", p: "You can ask for a night or an artist in the chat and send a booking request from there. I built that too." },
 ];
+
+export const PARTS = ["The idea", "Brand and design", "The code", "Artist and event data", "Search", "Writing and marketing", "Booking and tickets", "The AI assistant app"];

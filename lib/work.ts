@@ -39,6 +39,7 @@ export type Case = {
   url?: string;
   urlLabel?: string;
   tagline: string;
+  study?: string; // path of the full case study page
   pics: Pic[]; // first one is the big picture
   metrics: { n: string; l: string }[];
   did: string[];
@@ -106,6 +107,7 @@ export const CASES: Case[] = [
     url: "https://catscandance.com",
     urlLabel: "catscandance.com",
     tagline: "India's home for independent and electronic music: every good night, every artist, and a way to book them.",
+    study: "/work/cats-can-dance",
     pics: [
       { src: "/work/catscandance.jpg", alt: "Cats Can Dance home page" },
       { src: "/work/ccd-whats-on.jpg", alt: "What's on in India, Cats Can Dance", tall: true },
@@ -113,9 +115,9 @@ export const CASES: Case[] = [
       { src: "/work/ccd-press.jpg", alt: "Cats Can Dance press page", tall: true },
     ],
     metrics: [
-      { n: "1,160", l: "artist pages" },
-      { n: "253", l: "nights live across 23 cities" },
-      { n: "449", l: "artists on upcoming lineups" },
+      { n: "9x", l: "more clicks from Google in a month" },
+      { n: "1,865", l: "artist pages" },
+      { n: "345", l: "upcoming nights listed, 23 December" },
     ],
     did: [
       "Brand, product, design and growth: nights, artist pages, bookings, alerts and fan rewards.",
