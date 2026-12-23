@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ABOVE, LOG, MONTH, MOVES, PARTS, SERPS, STATS, VIEWS, type Serp } from "@/lib/ccd-case";
+import { ABOVE, LOG, MONTH, MOVES, NOW, PARTS, SERPS, SOLVES, STATS, VIEWS, type Serp } from "@/lib/ccd-case";
 import { EnquiryForm } from "@/components/work/EnquiryForm";
 import w from "@/components/work/work.module.css";
 import { Curve } from "./Curve";
@@ -102,6 +102,25 @@ const Who = () => (
   </section>
 );
 
+const Solves = () => (
+  <section className={s.sec}>
+    <h2>What it solves</h2>
+    <p className={s.p}>Ranking is only useful if the page helps the person who lands on it. These are the problems I picked and what is live for each one.</p>
+    <ul className={s.solves}>
+      {SOLVES.map((x) => (
+        <li key={x.img}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/work/ccd-case/now-${x.img}.jpg`} width={640} height={811} alt={x.alt} loading="lazy" />
+          <div><h3>{x.h}</h3><p>{x.p}</p><a href={x.href} target="_blank" rel="noopener">{x.l} ↗</a></div>
+        </li>
+      ))}
+    </ul>
+    <h3 className={s.h3}>What I&apos;m working on now</h3>
+    <ol className={s.moves}>{NOW.map((m) => <li key={m.h}><h3>{m.h}</h3><p>{m.p}</p></li>)}</ol>
+    <p className={s.src}>Screens from catscandance.com on 23 December 2026.</p>
+  </section>
+);
+
 const Log = () => (
   <section className={s.sec}>
     <h2>Day by day</h2>
@@ -137,6 +156,7 @@ export function CaseStudy() {
         <Proof />
         <Above />
         <Climb />
+        <Solves />
         <Log />
         <Robots />
         <How />

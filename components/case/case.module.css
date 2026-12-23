@@ -86,7 +86,17 @@
 .parts { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
 .parts li { padding: 13px 0; border-top: 1px solid var(--line); font-size: clamp(16px, 2vw, 20px); font-weight: 800; letter-spacing: -0.01em; }
 
+.solves { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 28px; }
+.solves li { display: grid; grid-template-columns: 124px 1fr; gap: 16px; align-items: start; }
+.solves img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.solves h3 { font-size: 18px; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 6px; }
+.solves p { font-size: 15px; line-height: 1.55; color: #b4c4dd; margin: 0 0 8px; }
+.solves a { display: inline-block; padding: 6px 0; font-size: 15px; font-weight: 700; color: var(--us); text-decoration: none; }
+
 @media (min-width: 760px) {
+  .solves { grid-template-columns: repeat(3, 1fr); gap: 44px 24px; }
+  .solves li { grid-template-columns: 1fr; gap: 16px; align-content: start; }
+  .solves h3 { font-size: 20px; }
   .stats { grid-template-columns: repeat(4, 1fr); }
   .month { grid-template-columns: 1fr 1fr; }
   .parts { grid-template-columns: repeat(4, 1fr); }
